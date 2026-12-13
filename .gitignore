@@ -1,0 +1,6 @@
+build/
+*.apk
+*.jks
+*.keystore
+local.properties
+README-KEYSTORE.txt

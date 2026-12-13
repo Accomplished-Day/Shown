@@ -1,0 +1,1267 @@
+{
+ "pack_meta": {
+  "state": "Indiana",
+  "state_slug": "indiana",
+  "pack_version": "0.2",
+  "verified_date": "2026-11-12",
+  "derived_from": "Indiana Code Title 29.1 (Probate) via the Indiana General Assembly (iga.in.gov); Indiana Department of Health vital records (in.gov); Indiana BMV forms and fee schedule (in.gov/bmv); Indiana Department of Revenue (in.gov/dor, Notice #44); Indiana Department of Veterans Affairs (in.gov/dva); township assistance standards under IC 12-20 (township-published, in.gov-hosted). The federal and private layers are REUSED from the Michigan pack — they are state-independent; the state layer (19 entries) was written fresh for Indiana, growing to 22 with the hidden-rules layer. The surprise layer was absorbed from the hidden-rules hunt bundle (research_notes/death-admin-hidden-rules-mi-in-20261112-0152): filial responsibility and limited necessaries, the 30-day prepaid lock, the TOD-deed void rule, the safe-deposit queue, crime-victim compensation, and hidden-rule content inside the shared federal/private entries. The bundle's could-not-verify items (an Indiana wage-priority statute, a township dollar cap) were NOT carried as figures. Hidden-rules addendum absorbed 2026-11-12 at the owner's ruling: Medicaid estate recovery entries (state-pinned from the MDHHS and Indiana FSSA pages), the divorced-spouse survivor door, the inherited-IRA no-rollover trap, and the VA burial-allowance amounts — each verified against its official source the same day. The same pass repaired the earlier bundle's triple-applied appends.",
+  "small_estate_limit_note": "Indiana's measure: the gross probate estate, less liens, encumbrances and reasonable funeral expenses, must not exceed $100,000 for deaths after June 30, 2022 ($50,000 for earlier deaths back to July 1, 2006) — IC 29-1-8-1(b). Unlike Michigan, the affidavit cannot carry real estate at all, and Indiana provides no assignment-of-property route.",
+  "schema_note": "Same entry shape as the Michigan pack (Design Law 18, the mimic socket). Required per entry: id, name, issuer (federal|state|private), kind (form|letter|call|certificate|task), what_for, who_files, where_filed, cost (string or null), deadline_rule, triggers, source_note. Optional: repeat_by, prompt (do-now), guard, county_variable (v0.2: the figure is set locally by the county/township — the entry prints no statewide number as if it were the local one, and the app asks the family to enter the local figure once, remembered in the case). deadline_rule.type is one of days_after_death, months_after_death, days_after_appointment, months_after_appointment (v0.2 extension — Indiana's inventory clock runs in calendar months from appointment), months_after_publication, fixed_annual, none. direction is due_by (default) or not_before. triggers use {all, any, not} over boolean case-fact keys; counts ride as facts (bank_account_count and friends). Entries the app routes to rather than encodes are named POINTER in their name. An entry may carry hidden_rule: true — its presence or decisive content comes from the hidden-rules hunt (2026-11-12): rules whose existence is the ambush, sourced and hedged exactly as that bundle marks them.",
+  "required_case_facts": [
+   "has_surviving_spouse",
+   "has_minor_children",
+   "decedent_received_ssa",
+   "had_job",
+   "had_pension",
+   "owned_home",
+   "has_mortgage",
+   "home_passes_outside_probate",
+   "had_vehicle",
+   "vehicle_joint_full_rights",
+   "had_bank_account",
+   "had_credit_card",
+   "had_life_insurance",
+   "had_phone_plan",
+   "had_utilities",
+   "had_subscriptions",
+   "had_digital_accounts",
+   "had_passport",
+   "was_veteran",
+   "on_medicare",
+   "had_state_id",
+   "estate_within_small_estate_limit",
+   "opens_probate",
+   "has_letters",
+   "estate_income_over_600",
+   "gross_estate_over_estate_tax_threshold",
+   "has_out_of_state_property",
+   "family_cannot_afford_burial",
+   "bank_account_count",
+   "credit_card_count",
+   "life_insurance_policy_count",
+   "had_prepaid_funeral",
+   "death_resulted_from_crime"
+  ]
+ },
+ "entries": [
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — first two weeks",
+    "type": "none"
+   },
+   "id": "ssa_death_report",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Confirm Social Security death report (SSA-721, usually via funeral home)",
+   "prompt": true,
+   "source_note": "Report §1.2 (SSA block: SSA-721, phone-only, number).",
+   "triggers": {},
+   "what_for": "Funeral home usually reports; confirm it happened. If no funeral home: call SSA — phone or in person only, never online — with name, SSN, DOB, date of death.",
+   "where_filed": "SSA 1-800-772-1213 (TTY 1-800-325-0778) or local SSA office",
+   "who_files": "Funeral home (report); family confirms or calls"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "As soon as the payment arrives — do not spend it",
+    "type": "none"
+   },
+   "id": "ssa_return_month_payment",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Return the Social Security payment for the month of death",
+   "prompt": true,
+   "source_note": "Report §1.2 (money trap) and deadline table (month of death row). Sharpened 2026-11-12 from the hidden-rules bundle §3.1 (SSA POMS NL 00711.115, primary).",
+   "triggers": {
+    "all": [
+     "decedent_received_ssa"
+    ]
+   },
+   "what_for": "SSA cannot pay for the month of death; benefits are paid a month behind, so the payment arriving after death must be returned. Tell the bank if it came by direct deposit so it can be reclaimed. The rule in full: Social Security pays NOTHING for the month of death — no proration; a death on the 31st is treated exactly like a death on the 1st, because a beneficiary must have lived the entire month (SSA POMS NL 00711.115). Do not spend the returned payment — the Treasury can reclaim it from the account and SSA pursues overpayments. One contrast: SSI (Supplemental Security Income) IS payable for the month of death. Survivor benefits for that month are a separate claim, not the returned money.",
+   "where_filed": "Decedent's bank (direct-deposit reclamation) / SSA",
+   "who_files": "Family / Personal Representative, with the bank"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "direction": "due_by",
+    "months": 24,
+    "plain": "Must apply within 2 years of death or it is permanently forfeited",
+    "type": "months_after_death"
+   },
+   "id": "ssa_255_lump_sum",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Apply for the SSA $255 lump-sum death payment",
+   "prompt": false,
+   "source_note": "Report §1.2 ($255 block) and deadline table (2 years row).",
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "what_for": "One-time $255 payment to an eligible spouse (living with decedent, or eligible on their record) or eligible child. Not automatic — the funeral home does not file it.",
+   "where_filed": "SSA by phone 1-800-772-1213 or in person",
+   "who_files": "Surviving spouse or eligible child",
+   "source_url": "https://www.ssa.gov/personal-record/when-someone-dies/lump-sum-death-payment",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — retroactivity is limited",
+    "type": "none"
+   },
+   "id": "ssa_survivor_benefits",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Apply for SSA survivor benefits",
+   "prompt": true,
+   "source_note": "Report §1.2 (survivor benefits paragraph). Divorced-spouse door added 2026-11-12 from the hidden-rules addendum; verified 2026-11-12 against SSA's Survivors Benefits booklet (EN-05-10084) and 20 CFR 404.336.",
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "what_for": "Monthly survivor benefits are separate from the $255 and much larger. Apply promptly — some claims pay only from application date, with limited retroactivity (generally up to 6 months). One more door, for a divorced spouse: if the marriage lasted at least 10 years — wedding date to the day the divorce was final, counted literally — and your ex has died, you can claim up to 100% of your ex's Social Security benefit, as early as age 60 (age 50 if disabled), reduced if you claim before full retirement age. Remarrying at or after 60 (50 if disabled) does NOT end it; remarrying before 60 does. Claiming on an ex's record does not reduce what your ex's current family gets. This is different from the benefit on a LIVING ex: at most 50%, earliest age 62, and remarriage generally ends it. (The $255 lump sum is separate — a divorced spouse cannot get that one, even when the monthly benefit is available.)",
+   "where_filed": "SSA by phone 1-800-772-1213 or in person",
+   "who_files": "Surviving spouse / eligible family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "credit_reports_pull",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Pull the decedent's credit reports (discovery)",
+   "prompt": true,
+   "source_note": "Report §1.2 (pull the credit reports) and §3.6 item 3 (discovery mitigations).",
+   "triggers": {
+    "any": [
+     "had_bank_account",
+     "had_credit_card"
+    ]
+   },
+   "what_for": "Lists accounts the family may not know exist — the discovery step for unknown cards, loans and accounts.",
+   "where_filed": "annualcreditreport.com / by mail to the bureaus",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "File in week 1-2; responses can take up to 90 days",
+    "type": "none"
+   },
+   "id": "naic_policy_locator",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "NAIC Life Insurance Policy Locator search",
+   "prompt": true,
+   "source_note": "Report §1.2 (NAIC locator, 90-day response) and §3.6 item 3. Locator mechanics added 2026-11-12 from the hidden-rules bundle §5.5.",
+   "triggers": {},
+   "what_for": "Free national search for life insurance policies and annuities nobody knew about. Insurers have up to 90 days to respond — file early. Silence does not mean 'no policy': the locator is not a database — participating insurers search their own records and contact you ONLY if a policy is found AND you are the beneficiary or legally authorized. It is free; never pay a service to submit it.",
+   "where_filed": "NAIC Life Insurance Policy Locator (online)",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "va_notification",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Notify the VA — burial benefits / survivor pension check",
+   "prompt": true,
+   "source_note": "Report §1.2 (employer/pension/VA block) and §1.3 (government long tail). VA claim clocks added 2026-11-12 from the hidden-rules bundle §5.1; the DIC rate was deliberately NOT carried (bundle could-not-verify list). Burial-allowance amounts added 2026-11-12 from the hidden-rules addendum; verified 2026-11-12 against VA.gov's Veterans burial allowance page ($2,000 service-connected; $1,002/$1,002 from 2025-10-01; $1,032/$1,032 from 2026-10-01).",
+   "triggers": {
+    "all": [
+     "was_veteran"
+    ]
+   },
+   "what_for": "For a veteran: check burial benefits and survivor pension; DD-214 required. VA money is claim-driven — nothing arrives automatically, and three clocks matter: the burial allowance for a NON-service-connected death must be claimed within 2 years of the burial (service-connected: no deadline); ACCRUED benefits (money the VA owed the veteran at death) must be claimed within 1 year; and filing DIC or the Survivors Pension within 1 year of the death preserves payment back to the month of death. (No DIC dollar rate is printed here — rates change yearly; VA.gov's current table governs.) The amounts, for deaths now: if the death was service-connected, up to $2,000 burial allowance, no filing deadline. If not service-connected, for a death on or after October 1, 2025: $1,002 for burial plus $1,002 for the plot; on or after October 1, 2026: $1,032 plus $1,032. File within 2 years of the burial. Burial in a VA national cemetery, a government headstone or marker, the burial flag, and military funeral honors are free regardless. The DD-214 is the key paper — find it first.",
+   "where_filed": "Department of Veterans Affairs",
+   "who_files": "Family",
+   "source_url": "https://www.va.gov/burials-memorials/veterans-burial-allowance/",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6",
+    "type": "none"
+   },
+   "id": "medicare_medicaid_notice",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Notify Medicare / Medicaid and state benefit programs",
+   "prompt": false,
+   "source_note": "Report §1.3 (government long tail: Medicare/Medicaid, overpayments repaid).",
+   "triggers": {
+    "all": [
+     "on_medicare"
+    ]
+   },
+   "what_for": "Ends coverage correctly; benefit overpayments after death must be repaid.",
+   "where_filed": "Medicare / state benefits offices",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Early in administration — before the estate account and any 1041",
+    "type": "none"
+   },
+   "id": "ein_application",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Get an EIN for the estate (IRS, online, free)",
+   "prompt": true,
+   "source_note": "Report §1.4 (estate income tax: EIN free online) and §1.2 (estate account needs EIN).",
+   "triggers": {
+    "any": [
+     "opens_probate",
+     "estate_income_over_600"
+    ]
+   },
+   "what_for": "The estate is a separate taxpayer; the EIN is needed for the estate bank account and for Form 1041 if estate income reaches $600.",
+   "where_filed": "IRS online EIN application",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6, once Letters exist",
+    "type": "none"
+   },
+   "id": "usps_forwarding",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "USPS mail forwarding for the deceased (in person, needs court Letters)",
+   "prompt": false,
+   "source_note": "Report §1.2 (mail block: Letters requirement, 12-month forwarding).",
+   "triggers": {
+    "all": [
+     "has_letters"
+    ]
+   },
+   "what_for": "Forwarding is an asset-discovery tool, not housekeeping. A full change-of-address for a deceased person requires court Letters of Authority (a death certificate alone is insufficient), in person at the post office. Forwarding lasts 12 months, extendable for pay.",
+   "where_filed": "Post office, in person",
+   "who_files": "Personal Representative with Letters"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6",
+    "type": "none"
+   },
+   "id": "passport_return",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Return the decedent's passport to the State Department",
+   "prompt": false,
+   "source_note": "Report §1.3 (government long tail: passport return).",
+   "triggers": {
+    "all": [
+     "had_passport"
+    ]
+   },
+   "what_for": "Part of the government long tail: cancel/return passport, driver's licence, voter registration.",
+   "where_filed": "US Department of State, by mail",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "day": 15,
+    "direction": "due_by",
+    "month": 4,
+    "plain": "April 15 of the year after death (Form 4868 extends filing, not payment)",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "id": "final_form_1040",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Final income tax return — Form 1040 (Jan 1 to date of death)",
+   "prompt": false,
+   "source_note": "Report §1.4 (final income tax return block) and deadline table. Qualifying-surviving-spouse rule added 2026-11-12 from the hidden-rules bundle §9.1 (26 USC 2(a)).",
+   "triggers": {
+    "any": [
+     "had_job",
+     "decedent_received_ssa",
+     "had_pension"
+    ]
+   },
+   "what_for": "The decedent's final return, due on the normal date — April 15 of the year after death. If the decedent had not filed the prior year, that return is also due. Form 1310 if claiming a refund as a non-court-appointed person; Form 56 notifies the IRS of the fiduciary relationship. Filing status, in plain terms: for the year of death the survivor is treated as married all year and files jointly. After that, 'qualifying surviving spouse' keeps the joint brackets for two more years ONLY if there is a dependent child living in the home — with no dependent child, the survivor files as single the very next year, and the bracket shock arrives with that first tax bill. Plan for it in the first year, not the second.",
+   "where_filed": "IRS",
+   "who_files": "Surviving spouse or Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "day": 15,
+    "direction": "due_by",
+    "month": 4,
+    "plain": "April 15 for a calendar-year estate; otherwise 15th day of 4th month after tax-year end",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "id": "form_1041",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Estate income tax return — Form 1041",
+   "prompt": false,
+   "source_note": "Report §1.4 (estate income tax block: $600 threshold, due-date rule).",
+   "triggers": {
+    "all": [
+     "estate_income_over_600"
+    ]
+   },
+   "what_for": "The estate is a separate taxpayer. File Form 1041 if estate gross income is $600 or more in the tax year. Due the 15th day of the 4th month after the estate's tax-year end (April 15 for calendar-year estates).",
+   "where_filed": "IRS (needs the estate EIN)",
+   "who_files": "Personal Representative (fiduciary)"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "direction": "due_by",
+    "months": 9,
+    "plain": "Due 9 months after death when required",
+    "type": "months_after_death"
+   },
+   "id": "form_706",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Federal estate tax return — Form 706",
+   "prompt": false,
+   "source_note": "Report §1.4 (federal estate tax block: thresholds, 9 months).",
+   "triggers": {
+    "all": [
+     "gross_estate_over_estate_tax_threshold"
+    ]
+   },
+   "what_for": "Only if gross estate plus adjusted gifts exceed $15M (2026 deaths; $13.99M for 2025). Included so the pack can reassure ordinary families it does NOT apply to them.",
+   "where_filed": "IRS",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Immediately — first hours",
+    "type": "none"
+   },
+   "id": "pronouncement",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Legal pronouncement of death",
+   "prompt": true,
+   "source_note": "Report §1.1, first-48-hours table. Donor-registry rule added 2026-11-12 from the hidden-rules bundle §7.6 (Revised Uniform Anatomical Gift Act, both states).",
+   "triggers": {},
+   "what_for": "Nothing else — certificate, funeral home transport — can proceed without it. One first-hours fact: if the person was a registered organ donor, that authorization is legally final — the hospital and the procurement organization will check the registry, and the family cannot overrule a registered gift. Knowing this before the hospital conversation is kinder than learning it during.",
+   "where_filed": "At place of death",
+   "who_files": "Hospice nurse, hospital staff, or 911 responders (unexpected death at home)"
+  },
+  {
+   "cost": "NFDA 2023 medians: $8,300 viewing+burial, $6,280 viewing+cremation (excluding cemetery costs)",
+   "deadline_rule": {
+    "plain": "First 24-48 hours",
+    "type": "none"
+   },
+   "id": "funeral_arrangements",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Contact a funeral home (transport, disposition, death record filing)",
+   "prompt": true,
+   "source_note": "Report §1.1 (funeral home role and limits; FTC Funeral Rule; NFDA medians). Funeral Rule rights added 2026-11-12 from the hidden-rules bundle §8.1–8.2 (FTC, 16 CFR Part 453, primary).",
+   "triggers": {},
+   "what_for": "Funeral home transports, arranges burial/cremation, files the death record, helps order certified copies, and usually reports the death to SSA (give them the SSN). It does NOT apply for benefits, open probate, or close accounts. The cemetery's own rules (vault requirements, markers, timing) come from the cemetery, not from the law — get them in writing before the day. Your federal Funeral Rule rights at the arrangement conference (16 CFR Part 453): you may buy ONLY the goods and services you want (only the basic services fee is non-declinable); you are entitled to the written General Price List before arrangements begin and prices by phone on request; you may bring a casket bought elsewhere and the home must accept it with NO handling fee; direct cremation needs no casket (an alternative container must be offered); and no law requires embalming, or a burial vault — a vault condition is the cemetery's private rule, which is the line above.",
+   "where_filed": "Funeral home of family's choice; FTC Funeral Rule: prices by phone, itemised General Price List to keep, buy only items wanted",
+   "who_files": "Family, with the funeral home",
+   "source_url": "https://www.consumer.ftc.gov/articles/ftc-funeral-rule",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 48 hours, then ongoing",
+    "type": "none"
+   },
+   "id": "secure_home",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Secure home, car, pets, valuables; collect and keep all mail",
+   "prompt": true,
+   "source_note": "Report §1.1 (secure home/pets/mail row) and §3.6 item 3 (mail as discovery). Pet-status rule added 2026-11-12 from the hidden-rules bundle §7.7.",
+   "triggers": {},
+   "what_for": "Lock the house, care for pets, and keep every piece of mail — mail is the discovery system for accounts nobody knows about. The pets, legally: a pet is property. It passes under the will's residuary clause or intestacy, and money left 'to the pet' in a will is not enforceable — the enforceable instrument is a pet trust, made during life (Indiana: IC 30-4-2-18, lasting to the last covered animal's death). In the first days, what matters is a named human who takes the animal now.",
+   "where_filed": "Decedent's home",
+   "who_files": "Family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "find_will_documents",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Find the will and authority documents",
+   "prompt": true,
+   "source_note": "Report §1.2 (find the will / authority documents). Safe-deposit rule added 2026-11-12 from the hidden-rules bundle §7.3 (IC 29-1-13-1.5, primary text).",
+   "triggers": {},
+   "what_for": "Locate will, trust, deeds, titles, insurance policies, bank/retirement statements, tax returns, SSN card, marriage/birth certificates, DD-214 if a veteran. Who may act depends on these. THE SAFE-DEPOSIT BOX RULE (IC 29-1-13-1.5): Indiana sets a priority queue — (1) a surviving joint lessee; (2) the personal representative with Letters; (3) the person NAMED AS personal representative in the will, by affidavit, even if no estate is opened; (4) the trustee of the person's revocable trust, by affidavit; (5) anyone else only by court order. The bank must grant access within 3 business days of proper documentation. A separate narrow court petition (IC 29-1-7-3.1) retrieves a will, burial instructions, or life policies. The will the family needs can be sitting in the box — route (3) is the door most families never hear of.",
+   "where_filed": "The house; the clerk of the circuit court of their county, if a will was deposited there for safekeeping",
+   "who_files": "Family / prospective Personal Representative",
+   "hidden_rule": true
+  },
+  {
+   "cost": "Certified-mail postage",
+   "deadline_rule": {
+    "plain": "Week 2 — early notice shrinks the identity-theft window",
+    "type": "none"
+   },
+   "guard": "Keep the letter's SSN hand-written on the printed copy only — never stored in the app (report §3.2 / §4.2 pattern).",
+   "id": "credit_bureau_notice",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Credit bureau deceased-notice letter (Equifax / Experian / TransUnion)",
+   "prompt": true,
+   "source_note": "Report §1.2 (three credit bureaus block, incl. addresses, one-vs-three disagreement, verify-all-three advice).",
+   "triggers": {
+    "any": [
+     "had_bank_account",
+     "had_credit_card",
+     "has_mortgage"
+    ]
+   },
+   "what_for": "Puts a 'deceased — do not issue credit' notation on the credit files to block deceased identity theft. Bureau guidance: notify ONE bureau and it notifies the other two (TransUnion typically notes within 5 business days). Some state AG guidance says mail all three; prudent practice per report: mail one, then verify all three files a few weeks later. The notation does NOT close existing accounts.",
+   "where_filed": "By mail, certified with return receipt, with a COPY of the death certificate (never the original) + legal name, SSN, DOB, date of death. Equifax P.O. Box 105139, Atlanta GA 30348-5139; Experian P.O. Box 4500, Allen TX 75013; TransUnion P.O. Box 2000, Chester PA 19016",
+   "who_files": "Spouse or Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First days to first two weeks",
+    "type": "none"
+   },
+   "id": "employer_notify",
+   "issuer": "private",
+   "kind": "call",
+   "name": "Notify the employer (HR) — final pay, group life, retirement, COBRA",
+   "prompt": true,
+   "source_note": "Report §1.1 (notify employer row) and §1.2 (employer/pension block). COBRA/HSA/FSA detail added 2026-11-12 from the hidden-rules bundle §3.6–3.8 (29 USC 1162/1165/1166; IRS Pub 969). Final-paycheck treatment added 2026-11-12 from the hidden-rules bundle §3.4 — stated only as far as verified (IU Controller guidance; IC 22-2-12-1 covers benefit-plan discharge only). No priority list is printed for Indiana: could-not-verify, per the bundle.",
+   "triggers": {
+    "all": [
+     "had_job"
+    ]
+   },
+   "what_for": "Triggers final pay, accrued leave, group life insurance, 401(k)/pension beneficiary claims, and dependent-coverage (COBRA) deadlines. Ask about coverage deadlines in writing — loss of dependent coverage is a real penalty. Two clocks hide inside this call. COBRA: a spouse or dependent on the deceased's employer plan is entitled to 36 months of continuation coverage; the election window is at least 60 days to elect (from the later of the coverage loss or the election notice), the first premium is due within 45 days of electing, and once elected and paid the coverage is retroactive to the day after group coverage ended. Miss the 60 days and 36 months of coverage are gone for good. (Federal COBRA generally covers employers with 20+ employees.) And ask about savings accounts the same week: an HSA passes to a spouse beneficiary as the spouse's own HSA, tax-free (a non-spouse inherits its value as taxable income that year); an FSA can only reimburse expenses incurred BEFORE the death, inside the plan's run-out window — the rest is forfeited. Indiana's final-paycheck path is thinner than Michigan's, and this pack will not pretend otherwise: if an estate is opened, the personal representative claims wages with the Letters; if none is opened, property and paycheck claims run through the same 45-day wait as the small-estate affidavit. No Indiana wage-priority statute comparable to Michigan's was verified for this pack — do not let anyone quote you one from a website list.",
+   "where_filed": "Decedent's employer HR / pension administrator",
+   "who_files": "Family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "pension_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the pension administrator",
+   "prompt": true,
+   "source_note": "Report §1.2 (employer/pension block) and §3.2 (pension administrator in the letter family). Election-irrevocability and lost-retirement searches added 2026-11-12 from the hidden-rules bundle §3.5, §5.7.",
+   "triggers": {
+    "all": [
+     "had_pension"
+    ]
+   },
+   "what_for": "Stops pension payments that would have to be repaid and starts any survivor pension claim. Also hunt for LOST retirement money, free: the Department of Labor's Retirement Savings Lost and Found (lostandfound.dol.gov), the PBGC for terminated plans, and a call to every former employer and union hall — survivor benefits and group life are claim-driven; no agency notifies the family.",
+   "where_filed": "Pension plan administrator, by mail with certified death certificate copy",
+   "who_files": "Spouse / Personal Representative",
+   "guard": "THE HIDDEN RULE: the survivor election was made at retirement and is usually IRREVOCABLE — if they chose single-life (the highest monthly amount), the pension pays the survivor $0, permanently, and nothing filed now can change it. Ask the administrator what election is on file before counting on any pension income."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks — after the autopay guard below",
+    "type": "none"
+   },
+   "guard": "Sole-name accounts are typically FROZEN on notification — move essential autopays (mortgage, insurance, utilities) first, or they will bounce (report §1.2 and §3, unmet need 5a).",
+   "id": "bank_notify_close",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Bank notification and account closing (per bank account)",
+   "prompt": true,
+   "repeat_by": "bank_account_count",
+   "source_note": "Report §1.2 (banks block: freeze warning, joint-account rule).",
+   "triggers": {
+    "all": [
+     "had_bank_account"
+    ]
+   },
+   "what_for": "Notifies the bank, closes or retitles sole-name accounts with a certified certificate. Joint-with-survivorship accounts pass to the survivor — the bank removes the deceased name on presentation of a certificate.",
+   "where_filed": "Each bank, in person or by mail with certified death certificate",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "After appointment (Letters) and EIN",
+    "type": "none"
+   },
+   "id": "estate_bank_account",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Open an estate bank account (needs EIN + Letters of Authority)",
+   "prompt": false,
+   "source_note": "Report §1.2 (estate account needs EIN + Letters).",
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "what_for": "The account estate bills are paid from, once the Personal Representative has an EIN and Letters.",
+   "where_filed": "Any bank — opened with the estate's EIN and the representative's Letters, or, in an affidavit case, presented with the IC 29-1-8-1 small-estate affidavit",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "credit_card_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Credit card issuer notification (per card)",
+   "prompt": true,
+   "repeat_by": "credit_card_count",
+   "source_note": "Report §1.2 (credit cards block: notify each issuer, no general family liability). Authorized-user rule added 2026-11-12 from the hidden-rules bundle §4.3 (CFPB).",
+   "triggers": {
+    "all": [
+     "had_credit_card"
+    ]
+   },
+   "what_for": "Notify each issuer, close the card to new charges, request the date-of-death balance. Family members are generally NOT personally liable for a decedent's sole debts (Michigan is not a community-property state); debts are paid from the estate in statutory priority.",
+   "where_filed": "Each card issuer, phone then written confirmation",
+   "who_files": "Spouse / Personal Representative",
+   "guard": "AUTHORIZED USER ≠ LIABLE: a person who was only an authorized user on the card never signed the agreement and does not owe the balance — but their right to USE the card ended at the holder's death, and continuing to charge on it can be treated as unauthorized use. A JOINT holder or co-signer, by contrast, owes the whole balance."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months; do not let years pass (escheatment)",
+    "type": "none"
+   },
+   "id": "life_insurance_claim",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Life insurance claim (per policy)",
+   "prompt": false,
+   "repeat_by": "life_insurance_policy_count",
+   "source_note": "Report §1.3 (life insurance block) and deadline table (~3 years dormancy row). Designation rules added 2026-11-12 from the hidden-rules bundle §1.1, §1.4, §1.5.",
+   "triggers": {
+    "all": [
+     "had_life_insurance"
+    ]
+   },
+   "what_for": "File each policy separately (personal + employer group). Needs certified certificate, claimant form, beneficiary ID/policy number. No universal filing deadline, but unclaimed benefits are eventually escheated to the state (typically after ~3 years' dormancy); straightforward claims typically pay 30-60 days after complete proof of loss.",
+   "where_filed": "Each insurer, claimant statement + certified death certificate",
+   "who_files": "Named beneficiary",
+   "guard": "THE FORM BEATS THE WILL: the insurer pays whoever is named on its beneficiary form, even if the will says someone else. And for ERISA plans (401(k)s, employer pensions), divorce alone does NOT remove an ex-spouse from the form — federal law overrides state revocation statutes (Egelhoff; Kennedy). Check every designation, on every policy and plan, before assuming where the money goes. Indiana's divorce revocation (IC 29-1-5-8) covers WILLS ONLY: a former spouse left on a life-insurance, POD/TOD or other non-probate designation STAYS there until the form itself is changed (Graves v. Summit Bank, Ind. App. 1989). 'The divorce took care of it' is the expensive sentence in Indiana."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — vacancy limits can bite at 30-60 days",
+    "type": "none"
+   },
+   "id": "home_insurance_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the homeowner's insurance company",
+   "prompt": true,
+   "source_note": "Report §1.3 (home insurance block: vacancy surprise).",
+   "triggers": {
+    "all": [
+     "owned_home"
+    ]
+   },
+   "what_for": "Coverage for a vacant/unoccupied house can be limited after 30-60 days under many policies — check the policy. Keep paying premiums from the estate; theft/vandalism risk rises for empty houses. The hidden rule inside this one: under the standard homeowners form, once a house has been VACANT for more than 60 consecutive days, losses from vandalism and glass breakage are excluded entirely, and freezing damage is covered only if the family kept heat on or shut off and drained the water. 'Vacant' (no people AND no furnishings) is stricter than 'unoccupied' — emptying the house for sale can itself create the vacancy. Carriers vary (30–60 days); the deceased's own policy controls.",
+   "where_filed": "Home insurer",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months, before any driving or title transfer",
+    "type": "none"
+   },
+   "id": "auto_insurance_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the auto insurance company",
+   "prompt": false,
+   "source_note": "Standard insurer practice; Indiana is a tort (at-fault) state — there is no no-fault PIP layer to unwind. Verified for this pack 2026-11-11.",
+   "triggers": {
+    "all": [
+     "had_vehicle"
+    ]
+   },
+   "what_for": "If they kept driving, or anyone might, the policy and the liability have to be re-papered now; if the vehicle is being transferred, the title route (probate, affidavit, or survivor) comes first at the BMV. Indiana is an at-fault state: keep coverage in force until the vehicle is re-titled and re-insured by its new owner, so a crash in the gap cannot reach the estate.",
+   "where_filed": "Auto insurer",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months; photos before storage lapses",
+    "type": "none"
+   },
+   "id": "digital_accounts",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Digital accounts — email first, then Apple/Google, social, cloud",
+   "prompt": false,
+   "source_note": "Indiana Code Title 32, Article 39 (RUFADAA), enacted P.L.137-2016, effective July 1, 2016 (iga.in.gov). Provider handling still varies in practice. Verified 2026-11-11.",
+   "triggers": {
+    "all": [
+     "had_digital_accounts"
+    ]
+   },
+   "what_for": "Indiana's own digital-assets law — the Revised Uniform Fiduciary Access to Digital Assets Act, Indiana Code 32-39, in force since July 1, 2016 — is the authority a personal representative uses with providers: an online-tool direction the person set comes first, then the will or trust, then the provider's terms. A provider may demand a certified death certificate, the Letters, and an affidavit. Rescue the photos and the family papers before closing anything; keep the phone and email alive until every other account is settled. What the representative can actually reach: Indiana's act gives the PR the CATALOGUE of communications and non-content assets (IC 32-39-2-5) — the CONTENT of messages only if the person consented or a court orders it (IC 32-39-2-4). Expect a list of correspondents, not the inbox.",
+   "where_filed": "Each platform's legacy/memorialisation process, with death certificate + proof of authority",
+   "who_files": "Fiduciary (Personal Representative) / family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — and keep payments current",
+    "type": "none"
+   },
+   "id": "mortgage_servicer_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the mortgage servicer (successor-in-interest letter)",
+   "prompt": true,
+   "source_note": "Report §1.3 (the house / mortgage block: Garn-St Germain, successor in interest, HECM exception). Edges and reverse-mortgage mechanics added 2026-11-12 from the hidden-rules bundle §2.3–2.5.",
+   "triggers": {
+    "all": [
+     "owned_home",
+     "has_mortgage"
+    ]
+   },
+   "what_for": "Under Garn-St Germain a lender cannot enforce a due-on-sale clause for a transfer to a relative on the borrower's death, and a successor in interest can generally continue payments — but the lender will not talk to you until you prove death + succession. Keep paying taxes, insurance and the mortgage meanwhile. (Reverse mortgages are the exception: the loan becomes due on death.) The protections have edges the family should know: the relative and spouse/child exemptions carry an occupy or intend to occupy condition (12 CFR 191.5); a transfer to an unrelated friend is NOT protected; the protection blocks acceleration for the transfer only — missed payments can still foreclose; and inheriting does not make an heir personally liable unless they assume or refinance. Once the servicer confirms you as successor in interest (death certificate + proof of ownership), federal rules (Regulation X, 12 CFR 1024.31/1024.38) require it to treat you like a borrower — statements, error notices, loss-mitigation review — even without a loan assumption. IF IT IS A REVERSE MORTGAGE, everything flips: the loan comes due at the last borrower's death; expect a due-and-payable notice, about 30 days to state the family's course, and extensions reaching roughly a year at most — but the loan is non-recourse (heirs never owe more than the home's value) and an underwater home can be settled at 95% of current appraised value (24 CFR 206.125).",
+   "where_filed": "Mortgage servicer, with death certificate and proof of succession",
+   "who_files": "Surviving spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months",
+    "type": "none"
+   },
+   "id": "utilities_transfer_close",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Transfer or close home utilities",
+   "prompt": false,
+   "source_note": "Report §1.3 (utilities block). Winter moratorium added 2026-11-12 from the hidden-rules bundle §2.9 (IC 8-1-2-121; IHCDA EAP page, primary).",
+   "triggers": {
+    "all": [
+     "had_utilities"
+    ]
+   },
+   "what_for": "Transfer (do not simply cancel) utilities if anyone lives there or the house must be heated/secured. Get final bills in the deceased's name sent to the estate. Winter, in Indiana: from December 1 to March 15 a regulated utility may not disconnect a residential customer who is eligible for AND HAS APPLIED FOR the Energy Assistance Program (IC 8-1-2-121) — the household must tell the utility and show written proof of the application, protection ends if the application is denied, and the bill is not forgiven. No application, no moratorium.",
+   "where_filed": "Each utility, in writing",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months — charges continue until cancelled",
+    "type": "none"
+   },
+   "id": "subscriptions_cancel",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Cancel subscriptions and recurring services",
+   "prompt": false,
+   "source_note": "Report §1.3 (utilities/subscriptions block).",
+   "triggers": {
+    "all": [
+     "had_subscriptions"
+    ]
+   },
+   "what_for": "Streaming, gym, memberships and apps keep charging until cancelled.",
+   "where_filed": "Each service",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Cancel LAST — after banks/2FA are settled",
+    "type": "none"
+   },
+   "guard": "Cancelling the phone early is one of the three most expensive DIY sequencing errors in the report (§3 unmet need 5b).",
+   "id": "phone_carrier",
+   "issuer": "private",
+   "kind": "call",
+   "name": "Phone carrier — keep the number alive last, then cancel or transfer",
+   "prompt": false,
+   "source_note": "Report §1.3 (phone plan block) and §3.6/§3 unmet need 5.",
+   "triggers": {
+    "all": [
+     "had_phone_plan"
+    ]
+   },
+   "what_for": "The deceased's phone receives 2-factor codes for banks and email; a locked phone can strand photos and account recovery. Preserve the device (do not factory-reset), keep the number until financial accounts are settled, then cancel.",
+   "where_filed": "Carrier",
+   "who_files": "Spouse / account holder family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Any time in the first months",
+    "type": "none"
+   },
+   "id": "dma_do_not_contact",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Register on the DMA Deceased Do Not Contact list",
+   "prompt": false,
+   "source_note": "Report §1.2 (mail block: DMA list).",
+   "triggers": {},
+   "what_for": "Cuts marketing mail addressed to the deceased (effect in ~3 months).",
+   "where_filed": "DMA Deceased Do Not Contact registry (free)",
+   "who_files": "Family"
+  },
+  {
+   "id": "in_death_certificates",
+   "name": "Certified copies of the Indiana death certificate",
+   "issuer": "state",
+   "kind": "certificate",
+   "what_for": "Every bank, insurer, agency and court will ask for one, and many keep the copy they are given. Order more than feels reasonable — ten to fifteen is a common working number — and count them against the institutions on the queue.",
+   "who_files": "Any family member (direct and tangible interest)",
+   "where_filed": "Indiana Department of Health, Vital Records (State Form 49606, Application for Search of a Death Record), or the local health department in the county where the death occurred",
+   "cost": "$8 for the first certified copy from the state (the search fee includes one copy), $4 for each additional copy ordered at the same time. Local health departments set their own fees — your county's figure is the local one, and the app remembers it once you enter it.",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "As soon as the certificate is filed — usually days after the death"
+   },
+   "triggers": {},
+   "source_note": "Indiana Department of Health, Vital Records order page (in.gov/health/vital-records/order-now/), verified 2026-11-11: death certificate $8 first copy, $4 each additional; State Form 49606. The state office takes mail/phone/online (VitalChek) orders and offers no walk-in service; local health departments are usually faster. County fees vary — flagged county_variable.",
+   "prompt": true,
+   "county_variable": true,
+   "source_url": "https://www.in.gov/health/vital-records/order-now/",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_voter_cancel",
+   "name": "Cancel the voter registration",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "A live registration in a dead person's name is an open door for confusion and for fraud; the county voter registration office removes it on notice with a copy of the death certificate.",
+   "who_files": "Any family member",
+   "where_filed": "The voter registration office / board of the county where they were registered",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Soon after the death, with the certificates"
+   },
+   "triggers": {},
+   "source_note": "County voter registration boards maintain the rolls under Indiana election law (IC Title 3); removal on notice of death is standard practice. Verified 2026-11-11.",
+   "prompt": true
+  },
+  {
+   "id": "in_county_probate_court",
+   "name": "POINTER — find your county probate court",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Probate in Indiana lives in the circuit court or superior court of the county where the person lived — there is no separate statewide probate office, and this app does not pretend to encode 92 courthouses. Find your county's court (the Indiana courts directory at in.gov/courts lists every circuit and superior court), then enter its address and phone in this case's facts sheet, where they stay for the whole case.",
+   "who_files": "Whoever will file",
+   "where_filed": "The circuit or superior court of the county where they lived (entered into the case facts)",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "At the start — the court's local rules and hours govern everything filed after"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Pointer entry (design rule: county doors are routed to, not encoded). Probate jurisdiction sits with the county circuit/superior courts under IC 29-1-7-1 (venue: county of domicile). Verified 2026-11-11.",
+   "prompt": true
+  },
+  {
+   "id": "in_probate_open",
+   "name": "Open the estate — petition for probate and appointment of a personal representative (IC Title 29.1)",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "This is the door into Indiana probate: the petition asks the court to admit the will (if there is one) and appoint the personal representative, who then receives Letters. Choose the track at filing: UNSUPERVISED administration (IC 29-1-7.5 — the representative acts without routine court approval; available when the estate is solvent and the will authorizes it or the heirs/devisees consent) or SUPERVISED administration (the court approves major steps and the final account). Unsupervised is the common track for a straightforward estate.",
+   "who_files": "The person asking to be appointed personal representative",
+   "where_filed": "The circuit or superior court (probate) of the county where they lived",
+   "cost": "Court costs are collected by the county clerk at filing and are set by statute and local schedule — the clerk's figure is the local one; enter it in the case when you learn it.",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "As soon as the family is ready — most other doors wait behind the Letters"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Indiana Code Title 29, Article 1: petitions and appointment (Ch. 7), unsupervised administration (Ch. 7.5). Court costs under IC 33-37-4 are collected by the clerk; totals vary with local add-ons — flagged county_variable rather than printed as a statewide number. Verified 2026-11-11.",
+   "prompt": true,
+   "county_variable": true,
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-7.5-2",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_small_estate_affidavit",
+   "name": "Small-estate affidavit — collect personal property without opening probate (IC 29-1-8-1)",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "Indiana's no-court route for smaller estates: a sworn affidavit presented straight to whoever holds the property (bank, brokerage, employer). The rules: the gross probate estate, less liens, encumbrances and reasonable funeral expenses, must not exceed $100,000 (deaths after June 30, 2022); at least 45 days must have passed since the death; and no personal representative may be pending or appointed anywhere. THE LIMIT THAT BITES: the affidavit moves PERSONAL property only — it cannot transfer title to a house or land. A sole-name house forces a probate opening even when the dollars fit (Indiana has no assignment-of-property shortcut like Michigan's). STALE-FORM WARNING: state forms still in circulation print the OLD $50,000 limit — including older revisions of the BMV's own Form 18733. The statute's limit for a death today is $100,000. Do not let an out-of-date form talk the family into a probate it may not need.",
+   "who_files": "A distributee entitled to the property (the affiant — named in the case as the responsible person)",
+   "where_filed": "Presented to each holder of the property — not filed with the court",
+   "cost": "No filing fee (it is not filed); a notary fee is possible",
+   "deadline_rule": {
+    "type": "days_after_death",
+    "days": 45,
+    "direction": "not_before",
+    "plain": "Earliest usable date = the 45th day after the death (IC 29-1-8-1)"
+   },
+   "triggers": {
+    "all": [
+     "estate_within_small_estate_limit"
+    ],
+    "not": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-8-1(b): $100,000 limit for deaths after June 30, 2022 ($50,000 for deaths July 1, 2006 – June 30, 2022); 45-day wait; affidavit contents prescribed by the statute. Personal-property scope is the statute's own (payments/delivery of personal property and instruments); real-estate title is outside it. Verified 2026-11-11. Stale-form warning added 2026-11-12 from the hidden-rules bundle §7.5.",
+   "hidden_rule": true,
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-8-1",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_small_estate_closing",
+   "name": "Small-estate closing statement (IC 29-1-8-4)",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "When a personal representative or fiduciary HAS been appointed for an estate that still fits the small-estate measure (gross probate estate, less liens and encumbrances, not over the limit plus administration costs and reasonable funeral expenses), Indiana lets them skip creditor notice, distribute to the persons entitled, and close by filing a verified closing statement. No court costs fee is charged for filing it.",
+   "who_files": "The personal representative / fiduciary",
+   "where_filed": "The circuit or superior court of the county where the estate was opened",
+   "cost": "No court costs fee for the IC 29-1-8-4 closing statement (IC 33-37-4-7)",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "After distribution is complete"
+   },
+   "triggers": {
+    "all": [
+     "estate_within_small_estate_limit"
+    ],
+    "not": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-8-4 (verified closing statement for small estates administered without creditor notice) and IC 33-37-4-7 (no court costs fee for that filing). Hedge: this track presupposes an appointed fiduciary; a pure affidavit case with no appointment closes by distribution itself — local practice varies, ask the clerk. Verified 2026-11-11.",
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-8-3",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_creditor_notice",
+   "name": "Publish the notice to creditors — and know the bar date (IC 29-1-7-7, IC 29-1-14-1)",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "On opening, the clerk publishes notice of the administration in a county newspaper. Indiana creditors are on a short clock: a claim is forever barred unless filed within THREE months after the first publication of notice, or within NINE months after the death, whichever is EARLIER. Known creditors should also be told directly, in writing. The computed date below is the publication-based bar; the 9-month outer bar from the death can cut claims off even sooner.",
+   "who_files": "The personal representative (notice itself is published by the clerk)",
+   "where_filed": "Published in a newspaper of the county where the estate is opened",
+   "cost": "Publication is billed by the newspaper at its local rate — the figure is set county by county; the app remembers your county's figure once you enter it.",
+   "deadline_rule": {
+    "type": "months_after_publication",
+    "months": 3,
+    "plain": "Computed date = three months after first publication (and in no case later than nine months after the death)"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-7-7 (clerk's published notice of administration) and 29-1-14-1(a) (claims barred at 3 months after first publication or 9 months after death, whichever is earlier). Newspaper rates are local — flagged county_variable. Verified 2026-11-11.",
+   "county_variable": true,
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-14-1",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_inventory",
+   "name": "Prepare the verified inventory (IC 29-1-12-1)",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "Within two months after appointment the personal representative prepares a verified inventory of the probate estate — each asset at fair market value on the date of death, with known liens noted. In an unsupervised estate the court may not require it to be filed, but it must exist on time and a distributee who asks must receive a copy. Values written here do double duty: inherited property takes a new tax basis equal to its value on the date of death (the 'step-up', 26 USC 1014) — document values NOW, with appraisals or dated printouts, while the evidence is fresh, or the heirs may pay capital-gains tax on a lifetime of appreciation. (No step-up exists for IRAs, 401(k)s or annuities.)",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY",
+   "where_filed": "Prepared for the estate file; filed or furnished to interested persons as the track requires",
+   "cost": null,
+   "deadline_rule": {
+    "type": "months_after_appointment",
+    "months": 2,
+    "plain": "Computed date = two months after the appointment date (IC 29-1-12-1)"
+   },
+   "triggers": {
+    "all": [
+     "has_letters"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-12-1 (verified inventory within two months of appointment) and 29-1-7.5-3.2 (unsupervised: inventory need not be filed, copies to distributees on request). This deadline type (months_after_appointment) is a v0.2 schema extension — Indiana's inventory clock runs in calendar months from appointment, and 60 days would be a false figure. Verified 2026-11-11. Step-up documentation added 2026-11-12 from the hidden-rules bundle §9.2.",
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-12-1",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_survivor_allowance",
+   "name": "Claim the $25,000 survivor's allowance (IC 29-1-4-1)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Indiana pays a flat $25,000 allowance from the estate: to the surviving spouse, or — if there is no spouse — divided equally among the children who were under eighteen at the death. It is paid ahead of most creditor claims and does NOT reduce what the spouse or children inherit. The claimant may charge it against personal property, real property, or a mix, and elects which by filing an election with the court within 90 days after the order commencing the administration.",
+   "who_files": "The surviving spouse, or the guardian for minor children",
+   "where_filed": "Claimed from the estate through the personal representative; the election of property is filed with the probate court",
+   "cost": "No separate fee",
+   "deadline_rule": {
+    "type": "days_after_appointment",
+    "days": 90,
+    "plain": "Computed date = 90 days after the order commencing administration — the deadline to elect which property the allowance is claimed against (IC 29-1-4-1(c))"
+   },
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-4-1: $25,000 allowance; spouse first, children under 18 equally if no spouse; election of personal/real property within 90 days after the order commencing administration; priority third under IC 29-1-14-9; not chargeable against distributive shares. Hedge in-app: in a no-probate affidavit case there is no 'order commencing administration,' so the election clock has no start date — the allowance itself still belongs to the spouse/children; ask the court how it is claimed there. Verified 2026-11-11.",
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-4-1",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_close_estate",
+   "name": "Close the estate — closing statement or final account",
+   "issuer": "state",
+   "kind": "form",
+   "what_for": "The last filing. UNSUPERVISED track: the personal representative files a verified closing statement — no earlier than three months after the first published notice to creditors — stating claims, taxes and expenses are handled and the assets distributed; if nothing is pending three months later, the appointment ends and the estate closes by operation of law. SUPERVISED track: a verified final account with a petition to settle, which the statute expects within one year of appointment, approved by the court.",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY",
+   "where_filed": "The circuit or superior court of the county where the estate was opened",
+   "cost": null,
+   "deadline_rule": {
+    "type": "months_after_publication",
+    "months": 3,
+    "direction": "not_before",
+    "plain": "Earliest date = three months after first publication (unsupervised closing statement, IC 29-1-7.5-4)"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-7.5-4 (unsupervised closing statement; estate closes by operation of law 3 months after filing if nothing pending) and 29-1-16 (supervised final account/petition to settle, expected within one year of appointment). Verified 2026-11-11.",
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/29#29-1-7.5-4",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_bmv_vehicle_pr",
+   "name": "Transfer the vehicle title at the BMV — the probate route",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "With Letters in hand, the personal representative transfers the title at any BMV branch: Letters, the title, and a certified death certificate. Apply for the new title within 45 days of the transfer to avoid the late penalty.",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY",
+   "where_filed": "Any Indiana Bureau of Motor Vehicles branch",
+   "cost": "Title fee $15; a $30 administrative late penalty applies after 45 days (BMV fee schedule, 2026)",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Soon after the Letters issue"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "has_letters"
+    ]
+   },
+   "source_note": "Indiana BMV title practice for estates with a personal representative; title fee and 45-day/$30 late-penalty figures from the BMV fee chart as published for 2026 — branch practice is uniform statewide, but re-check the fee chart at transfer time. Verified 2026-11-11."
+  },
+  {
+   "id": "in_bmv_vehicle_affidavit",
+   "name": "Transfer the vehicle title at the BMV — the affidavit route (State Form 18733)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Indiana gives vehicles their own fast lane: when no personal representative is contemplated and the estate fits the small-estate measure, the BMV transfers the title on State Form 18733 (Affidavit for Transfer of Certificate of Title for a Vehicle/Watercraft Without Administration), signed by the distributees, with a copy of the death certificate. Only FIVE days need have passed since the death — not the 45 days the general affidavit waits.",
+   "who_files": "The distributee(s) entitled to the vehicle",
+   "where_filed": "Any Indiana Bureau of Motor Vehicles branch",
+   "cost": "Title fee $15 (BMV fee schedule, 2026)",
+   "deadline_rule": {
+    "type": "days_after_death",
+    "days": 5,
+    "direction": "not_before",
+    "plain": "Earliest date = five days after the death (IC 29-1-8-1(c) vehicle provision)"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "estate_within_small_estate_limit"
+    ],
+    "not": [
+     "opens_probate",
+     "vehicle_joint_full_rights"
+    ]
+   },
+   "source_note": "Indiana Code 29-1-8-1(c) and BMV State Form 18733 (R10, 11-24): vehicle/watercraft title transfer without administration after five days when no appointment of a personal representative is contemplated; affidavit executed by the distributees; death certificate copy attached. Verified 2026-11-11. STALENESS FLAG (hidden-rules bundle §7.5, 2026-11-12): older revisions of Form 18733 still in circulation print the pre-2022 $50,000 limit — the current statutory limit is $100,000 (IC 29-1-8-1). Take the current revision from the BMV.",
+   "source_url": "https://www.in.gov/bmv/titles/transfer-on-death/",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_bmv_vehicle_survivor",
+   "name": "Transfer the vehicle title at the BMV — survivor / transfer-on-death route",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "If the title names a survivor (joint owners) or a transfer-on-death beneficiary (Indiana allows TOD beneficiaries on a vehicle title), the vehicle is not a probate asset at all: the survivor or beneficiary takes the title and a certified death certificate to any BMV branch and the title is reissued in their name. A surviving co-owner may be asked for the BMV's affidavit for transfer to a surviving co-owner (State Form 52730).",
+   "who_files": "The surviving co-owner or TOD beneficiary",
+   "where_filed": "Any Indiana Bureau of Motor Vehicles branch",
+   "cost": "Title fee $15 (BMV fee schedule, 2026)",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Any time after the death, with the certificate in hand"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "vehicle_joint_full_rights"
+    ]
+   },
+   "source_note": "Transfer-on-death beneficiary on an Indiana vehicle title: IC 9-17-3-9. Surviving co-owner transfer practice and State Form 52730 per the Indiana BMV's published forms. Verified 2026-11-11.",
+   "source_url": "https://www.in.gov/bmv/titles/transfer-on-death/",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_recorder_heirship",
+   "name": "Record the death with the county recorder (real estate passing outside probate)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "For a house or land that passes outside probate (joint title, or a transfer-on-death deed), record a certified death certificate — and, where the chain of title needs it, an affidavit of heirship — with the county recorder of the county where the land sits, so the public record shows the new owner cleanly for any later sale or refinance. THE TOD-DEED TRAP (IC 32-17-14): a transfer-on-death deed is VOID unless it was recorded with the county recorder (after auditor endorsement) BEFORE the owner's death — an unrecorded deed found in a drawer does nothing, and the house falls back into probate. If the deed WAS recorded, its beneficiary is treated as an insured under the deceased's property policy for only 60 days after the death (IC 27-1-13-18) — day 61 can find the new owner completely uninsured. Re-paper the insurance inside that window.",
+   "who_files": "The new owner / any family member",
+   "where_filed": "The county recorder of the county where the property sits",
+   "cost": "Recording fees are set by the county recorder's schedule",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Once the certificate is in hand; before any sale or refinance"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "home_passes_outside_probate"
+    ]
+   },
+   "source_note": "Standard Indiana conveyancing practice; Indiana transfer-on-death deeds sit at IC 32-17-14. Recorder fee schedules are county documents — flagged county_variable. Verified 2026-11-11. TOD-deed void rule + 60-day insurance bridge + homestead-deduction rules added 2026-11-12 from the hidden-rules bundle §1.2, §2.2, §2.7 (DLGF memo, primary).",
+   "county_variable": true,
+   "hidden_rule": true,
+   "guard": "HOMESTEAD DEDUCTION: Indiana's deduction follows occupancy. A surviving spouse who becomes sole owner and keeps living there generally keeps it without reapplying (IC 6-1.1-12-17.8(d)); an heir who moves in files their OWN claim with the county auditor; and if the house will sit vacant or be rented, the auditor must be told of the change within 60 days (IC 6-1.1-12-37(g)) — county auditors audit these, and clawbacks can reach back up to 3 years with interest and penalties.",
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/32#32-17-14",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_cancel_license",
+   "name": "Cancel the Indiana driver's licence or state ID (BMV)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Return or report the licence/ID card so the credential dies with the record; a live credential in a dead person's name is an identity-theft tool. The BMV also receives death information through official channels, but the family's notice closes it for certain.",
+   "who_files": "Any family member",
+   "where_filed": "Indiana Bureau of Motor Vehicles (any branch, with a certified death certificate)",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "With the certificates, early"
+   },
+   "triggers": {
+    "all": [
+     "had_state_id"
+    ]
+   },
+   "source_note": "BMV record practice; the SSA Death Master File also feeds state records, unreliably and slowly. Verified 2026-11-11.",
+   "prompt": true
+  },
+  {
+   "id": "in_final_income_tax",
+   "name": "Final Indiana income tax return (Form IT-40)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "File the final Indiana return for the year of death (Form IT-40), and, if the estate itself earns income during administration, the Indiana fiduciary return (Form IT-41). And the sentence families most need to hear once: Indiana has NO inheritance tax — it was repealed for deaths after December 31, 2012 — and no Indiana estate tax. Nothing is filed and nothing is owed for those, whatever an old website says. One tax sentence for the heirs: inherited traditional IRA/401(k) money is taxed as income when it comes out, and most non-spouse beneficiaries must empty an inherited IRA within 10 years of the death — with annual distributions in years 1–9 when the owner died after their required beginning date. 'No inheritance tax' never meant this money is tax-free. Indiana taxes those distributions at its flat state rate (2.95% for 2026) plus the county income tax. And one trap with no do-over: a non-spouse beneficiary CANNOT roll an inherited IRA over in 60 days the way you can with your own IRA. If the money is paid out to you by check and you cash it, it is taxable income that year, full stop. The only safe move is a direct trustee-to-trustee transfer into an inherited IRA. A surviving spouse CAN roll it into their own IRA — or keep it as inherited, which lets them take money out before age 59½ without the early penalty.",
+   "who_files": "The personal representative or surviving spouse",
+   "where_filed": "Indiana Department of Revenue",
+   "cost": "No filing fee",
+   "deadline_rule": {
+    "type": "fixed_annual",
+    "month": 4,
+    "day": 15,
+    "year_offset": 1,
+    "plain": "Computed date = April 15 of the year after the death (the ordinary tax day; moves with the state filing calendar)"
+   },
+   "triggers": {},
+   "source_note": "Indiana Department of Revenue: final individual return IT-40; fiduciary return IT-41. Inheritance-tax repeal: HEA 1001 (2013), IC 6-4.1-1-0.5, confirmed by DOR Departmental Notice #44 (September 2023) and the DOR inheritance-tax page (in.gov/dor) — no returns accepted for any estate after October 5, 2023. Verified 2026-11-11. Inherited-IRA clock and Indiana distribution tax added 2026-11-12 from the hidden-rules bundle §9.3, §9.5 (rate: Indiana DOR via the bundle's secondary sourcing — the IT-40 booklet governs). No-rollover trap added 2026-11-12 from the hidden-rules addendum; verified 2026-11-12 against IRS Publication 590-B (\"you can't roll over any amounts into or out of the inherited IRA\") and IRC 408(d)(3)(C).",
+   "source_url": "https://www.in.gov/dor/files/dn44.pdf",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_unclaimed_property",
+   "name": "Search Indiana unclaimed property",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Search the Attorney General's Unclaimed Property Division (IndianaUnclaimed.gov) under their name — forgotten accounts, utility deposits, uncashed checks and safe-deposit contents surface there, and an estate claim is made with the death certificate and the Letters or the small-estate affidavit. Searching and claiming are free; never pay a finder for what the state hands back itself.",
+   "who_files": "Any family member (claims are paid to the estate or the heirs)",
+   "where_filed": "Indiana Attorney General, Unclaimed Property Division — IndianaUnclaimed.gov",
+   "cost": "Free",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Any time; worth repeating a year later, as property keeps arriving"
+   },
+   "triggers": {},
+   "source_note": "Indiana's unclaimed property is administered by the Office of the Attorney General (unusual nationally) under IC 32-34-1.5; official portal IndianaUnclaimed.gov. Verified 2026-11-11."
+  },
+  {
+   "id": "in_township_burial",
+   "name": "POINTER — township trustee burial assistance (IC 12-20-16-12)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "An Indiana institution with no Michigan twin: if the person who died lived in an Indiana township and left no resources to pay for the funeral, the elected TOWNSHIP TRUSTEE of that township must arrange and pay for the funeral and burial (or cremation), including a plot. A surviving family member (or the funeral director) applies to the trustee — commonly on the township assistance application (Form TA-1) — BEFORE the burial. The amounts and schedules are set by each township's own adopted standards, so this app points and does not print a number: find your township trustee through your county's website, and go in person. Timing is the trap: apply BEFORE any funeral arrangements are made. At least one township states plainly that it will not pay toward services already rendered, and the TA-1 application can involve an investigation of up to 72 hours — a family that books the funeral first can lose the benefit entirely.",
+   "who_files": "A surviving family member, or the funeral director",
+   "where_filed": "The township trustee of the township where they lived (found via the county — pointer, not encoded)",
+   "cost": "Paid by the township within its adopted standards; other benefits the deceased was entitled to may be deducted from the township's maximum",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Immediately — the trustee must be engaged before the funeral and burial, not after"
+   },
+   "triggers": {
+    "all": [
+     "family_cannot_afford_burial"
+    ]
+   },
+   "source_note": "Indiana Code 12-20-16-12 (trustee shall provide a person to superintend the funeral and burial or cremation of a deceased township resident without sufficient resources), applied through township assistance standards adopted under IC 12-20-5.5 — the duty is uniform statewide; the dollar schedules are township documents, which is why this is a pointer entry. Township standards documents (multiple townships, in.gov-hosted) verified 2026-11-11. Apply-before-arrangements trap sharpened 2026-11-12 from the hidden-rules bundle §5.3 (township pages, primary). NO dollar cap is printed: township amounts vary widely and the one statewide figure in circulation was NOT verified (bundle could-not-verify).",
+   "prompt": true,
+   "source_url": "https://iga.in.gov/laws/2025/ic/titles/12#12-20-16-12",
+   "source_kind": "official"
+  },
+  {
+   "id": "in_county_vso",
+   "name": "POINTER — your County Veteran Service Officer (CVSO)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "Every Indiana county has a County Veteran Service Officer — a local, free advocate who helps survivors claim VA burial benefits, the survivor's pension, and DIC, and who knows the county's own doors. The Indiana Department of Veterans Affairs keeps the directory (in.gov/dva, 'Locate your County Veteran Service Officer'). This app points rather than encodes: call your county's officer and write the number into the case facts.",
+   "who_files": "Any family member",
+   "where_filed": "The County Veteran Service Office of the county where they lived (directory at in.gov/dva)",
+   "cost": "Free",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Early — some VA survivor benefits have their own clocks"
+   },
+   "triggers": {
+    "all": [
+     "was_veteran"
+    ]
+   },
+   "source_note": "Pointer entry. Indiana Department of Veterans Affairs, CVSO locator (in.gov/dva/home/cvso-locate/): county offices in all 92 counties, verified 2026-11-11."
+  },
+  {
+   "id": "in_family_debt_rules",
+   "name": "Debts that can reach the family — Indiana's two exceptions (hidden rules)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "The general rule holds in Indiana too: the debts belong to the ESTATE, not the relatives, and collectors may discuss a debt only with the spouse, the personal representative, or the estate's attorney (FDCPA) — no collector may imply a relative must pay from their own pocket. But Indiana has TWO exceptions Michigan does not, and both are conditional, not automatic. (1) FILIAL RESPONSIBILITY (IC 31-16-17): an adult child can be made to contribute to a parent who cannot furnish their own necessary food, clothing, shelter or medical care — ONLY IF the parent provided the child those necessaries until age 16 AND the child is financially able; the duty even extends to reimbursing a burial the township paid for. Enforcement is described across sources as rare and dormant — it is a real statute with narrow gates, not a blanket liability for nursing-home bills. (2) SPOUSAL NECESSARIES, LIMITED: Indiana keeps a modified doctrine (Bartrom; Hickory Creek v. Estate of Combs) — for a deceased spouse's medical debts, a creditor must FIRST exhaust the debtor spouse's own income and property; only the shortfall can reach the surviving spouse, as limited secondary liability. And the signature trap that defeats every shield in both states: a nursing home cannot REQUIRE a family guarantee (federal law, 42 CFR 483.15), but voluntarily signing 'financially responsible party' language can create real personal contract liability. Read before signing.",
+   "who_files": "Any family member — this entry is the family's map of its real exposure, not a filing",
+   "where_filed": "Nowhere — knowledge, for use with collectors, hospitals and nursing homes",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "From the first collector call onward"
+   },
+   "triggers": {
+    "any": [
+     "on_medicare"
+    ]
+   },
+   "source_note": "Hidden-rules bundle §4.1, §4.2, §4.4, §4.5, §4.6 (2026-11-12): IC 31-16-17 (statute-quoting secondary; conditions and rarity as the bundle calibrates them — the bundle's separate criminal-citation lead was NOT verified and is NOT asserted here); Bartrom v. Adjustment Bureau, 618 N.E.2d 1 (Ind. 1993) and Hickory Creek (Ind. Ct. App. 2013), primary case text.",
+   "hidden_rule": true
+  },
+  {
+   "id": "in_prepaid_funeral",
+   "name": "A prepaid funeral contract — Indiana's 30-day lock (IC 30-2-13-12.5)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "If they prepaid, find the contract before paying anyone anything — and learn Indiana's hard default, the opposite of Michigan's: for contracts signed after June 30, 1999, the purchaser could revoke ONLY within 30 days after signing (written notice; refund without interest). After 30 days the contract is IRREVOCABLE by statute — the money follows the contract, and moving the plan to a different funeral home is not a general consumer right; it takes the contract's own terms and the providers' agreement. Money left over after performance goes to the purchaser's designee or the estate. Families who expect Michigan-style refunds discover this too late — this entry exists so yours discovers it first.",
+   "who_files": "Whoever holds or finds the contract",
+   "where_filed": "The funeral home / contract seller named in the contract",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "Read the contract in the first days — before signing anything new"
+   },
+   "triggers": {
+    "all": [
+     "had_prepaid_funeral"
+    ]
+   },
+   "source_note": "IC 30-2-13-12.5 (primary text), via the hidden-rules bundle §8.4 (2026-11-12).",
+   "hidden_rule": true
+  },
+  {
+   "id": "in_crime_victim_comp",
+   "name": "Crime Victim Compensation — Indiana (funeral help inside it)",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "If the death was caused by a crime in Indiana, the Indiana Criminal Justice Institute's Crime Victim Compensation can pay up to $15,000 — PLUS an additional $5,000 for funeral and burial. The traps are the clocks: the crime must have been reported to the police within 72 hours, the loss must be at least $100 out of pocket, and the application must be filed within 2 years of the crime. It pays LAST, after insurance and every other source — file it alongside everything else, not instead of anything.",
+   "who_files": "A family member / claimant",
+   "where_filed": "Indiana Criminal Justice Institute (ICJI) — Victim Compensation",
+   "cost": "Free to apply",
+   "deadline_rule": {
+    "type": "none",
+    "plain": "72-hour police-report condition; apply within 2 years of the crime; the fund pays last"
+   },
+   "triggers": {
+    "all": [
+     "death_resulted_from_crime"
+    ]
+   },
+   "source_note": "Indiana Criminal Justice Institute, victim compensation page (in.gov/cji, primary), via the hidden-rules bundle §5.8 (2026-11-12).",
+   "hidden_rule": true
+  },
+  {
+   "id": "in_medicaid_estate_recovery",
+   "name": "Medicaid Estate Recovery — the state can claim the house back",
+   "issuer": "state",
+   "kind": "task",
+   "what_for": "A claim against the estate most families never see coming. If the person received long-term-care Medicaid at age 55 or older, the state can come back after death and claim repayment from the estate — including the house. Federal law makes every state do this. Recovery is put off while a surviving spouse, a child under 21, or a blind or disabled child is living, and while a caregiving survivor or a sibling who owns a share lives in the home. If the state does claim, ask about the undue-hardship waiver — a home of modest value can qualify. Check this BEFORE the house is sold or given away, not after. Indiana's claim is broader than most states': it can reach everything the person owned, whether or not it passes through probate, and it includes the monthly payments Medicaid made to the person's health plan, not just bills paid directly. The state has 9 months from the death to file its claim. A hardship waiver must be asked for within 90 days of the claim — Indiana Estate Recovery, 1-877-267-0013.",
+   "who_files": "Personal representative / family",
+   "where_filed": "Indiana Medicaid Estate Recovery Program (FSSA)",
+   "cost": null,
+   "deadline_rule": {
+    "type": "none",
+    "plain": "The state has 9 months from the death to file; a hardship waiver is due within 90 days of the claim"
+   },
+   "triggers": {
+    "all": [
+     "on_medicare"
+    ]
+   },
+   "prompt": false,
+   "hidden_rule": true,
+   "source_note": "Hidden-rules addendum, 2026-11-12 (Walter's ruling). Verified live 2026-11-12 against the Indiana FSSA estate-recovery page and the IHCP Policy Manual ch. 4700: expanded estate definition (IC 12-15-9-0.5 — all assets owned, no formal proceedings needed); total paid after 55 incl. capitation; 9-month filing window; hardship waiver within 90 days of the claim.",
+   "source_url": "https://www.in.gov/fssa/ompp/medicaid-estate-recovery/",
+   "source_kind": "official"
+  }
+ ]
+}

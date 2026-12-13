@@ -1,0 +1,1363 @@
+{
+ "pack_meta": {
+  "state": "California",
+  "state_slug": "california",
+  "pack_version": "0.1",
+  "verified_date": "2026-11-11",
+  "derived_from": "California primary sources, read 2026-11-11: Probate Code text via the official Legislative Information site (leginfo.legislature.ca.gov) — §§13100–13151, 13200, 13500/13650, 6401, 8800, 9050/9100, 9202, 12200, 5600s (TOD deed); California Courts Self-Help Guide and Judicial Council forms DE-300 (threshold table, Rev. April 28, 2025), DE-305, DE-221 via courts.ca.gov; CDPH Vital Records fee page ($26, AB 64, effective January 1, 2026); DMV HTVR 32 and form REG 5; Board of Equalization Proposition 19 page + LTA 2025/009 ($1,044,586); Franchise Tax Board (deceased-person filing, Form 541 due dates); DHCS Estate Recovery; State Controller unclaimed property. The federal and private layers are REUSED from the Michigan/Indiana packs — they are state-independent — with the eight California adaptations noted inside their entries (pet trust §15212, safe-deposit §§331/8200, final pay §§13600–13601, community-property debt framing, at-fault auto note, RUFADAA framing, no winter moratorium, Medi-Cal naming). Figures this pass could not pin to a primary page are hedged on the entry's face or held for the Order-Gate pass (§15212 and Fam. Code §§910–914 wording; §5694 via the chaptered SB 315 text; the §13151/§13100 interaction for mixed estates; vehicle TOD section numbers). County-variable discipline: California filing fees stand on a statewide schedule WITH county additions, so fee-bearing entries are flagged county_variable and print no single figure as if it were the local one.",
+  "small_estate_limit_note": "California's measure (§13100): the GROSS value of the decedent's California real and personal property, excluding the property §13050 excludes and any property claimed under a §13151 petition, must not exceed $208,850 for deaths on or after April 1, 2025 ($184,500 for deaths April 1, 2022 – March 31, 2025; $166,250 for earlier deaths). Adjusted triennially under §890; next adjustment April 1, 2028. Unlike Indiana, the §13100 affidavit CAN reach real property inside the measure; unlike both, California adds two real-estate side doors — the §13151 primary-residence petition ($750,000) and the §13200 small-value real property affidavit ($69,625, six-month wait).",
+  "schema_note": "Same entry shape as the Michigan pack (Design Law 18, the mimic socket). Required per entry: id, name, issuer (federal|state|private), kind (form|letter|call|certificate|task), what_for, who_files, where_filed, cost (string or null), deadline_rule, triggers, source_note. Optional: repeat_by, prompt (do-now), guard, county_variable (v0.2: the figure is set locally by the county/township — the entry prints no statewide number as if it were the local one, and the app asks the family to enter the local figure once, remembered in the case). deadline_rule.type is one of days_after_death, months_after_death, days_after_appointment, months_after_appointment (v0.2 extension — Indiana's inventory clock runs in calendar months from appointment), months_after_publication, fixed_annual, none. direction is due_by (default) or not_before. triggers use {all, any, not} over boolean case-fact keys; counts ride as facts (bank_account_count and friends). Entries the app routes to rather than encodes are named POINTER in their name. An entry may carry hidden_rule: true — its presence or decisive content comes from the hidden-rules hunt (2026-11-12): rules whose existence is the ambush, sourced and hedged exactly as that bundle marks them.",
+  "required_case_facts": [
+   "has_surviving_spouse",
+   "has_minor_children",
+   "decedent_received_ssa",
+   "had_job",
+   "had_pension",
+   "owned_home",
+   "has_mortgage",
+   "home_passes_outside_probate",
+   "had_vehicle",
+   "vehicle_joint_full_rights",
+   "had_bank_account",
+   "had_credit_card",
+   "had_life_insurance",
+   "had_phone_plan",
+   "had_utilities",
+   "had_subscriptions",
+   "had_digital_accounts",
+   "had_passport",
+   "was_veteran",
+   "on_medicare",
+   "had_state_id",
+   "estate_within_small_estate_limit",
+   "opens_probate",
+   "has_letters",
+   "estate_income_over_600",
+   "gross_estate_over_estate_tax_threshold",
+   "has_out_of_state_property",
+   "family_cannot_afford_burial",
+   "bank_account_count",
+   "credit_card_count",
+   "life_insurance_policy_count",
+   "had_prepaid_funeral",
+   "death_resulted_from_crime",
+   "ca_real_property_within_13200_limit",
+   "ca_primary_residence_within_13151_limit",
+   "ca_estate_within_set_aside_limit",
+   "ca_has_tod_deed",
+   "ca_home_inherited_by_child"
+  ]
+ },
+ "entries": [
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — first two weeks",
+    "type": "none"
+   },
+   "id": "ssa_death_report",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Confirm Social Security death report (SSA-721, usually via funeral home)",
+   "prompt": true,
+   "source_note": "Report §1.2 (SSA block: SSA-721, phone-only, number).",
+   "triggers": {},
+   "what_for": "Funeral home usually reports; confirm it happened. If no funeral home: call SSA — phone or in person only, never online — with name, SSN, DOB, date of death.",
+   "where_filed": "SSA 1-800-772-1213 (TTY 1-800-325-0778) or local SSA office",
+   "who_files": "Funeral home (report); family confirms or calls"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "As soon as the payment arrives — do not spend it",
+    "type": "none"
+   },
+   "id": "ssa_return_month_payment",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Return the Social Security payment for the month of death",
+   "prompt": true,
+   "source_note": "Report §1.2 (money trap) and deadline table (month of death row). Sharpened 2026-11-12 from the hidden-rules bundle §3.1 (SSA POMS NL 00711.115, primary).",
+   "triggers": {
+    "all": [
+     "decedent_received_ssa"
+    ]
+   },
+   "what_for": "SSA cannot pay for the month of death; benefits are paid a month behind, so the payment arriving after death must be returned. Tell the bank if it came by direct deposit so it can be reclaimed. The rule in full: Social Security pays NOTHING for the month of death — no proration; a death on the 31st is treated exactly like a death on the 1st, because a beneficiary must have lived the entire month (SSA POMS NL 00711.115). Do not spend the returned payment — the Treasury can reclaim it from the account and SSA pursues overpayments. One contrast: SSI (Supplemental Security Income) IS payable for the month of death. Survivor benefits for that month are a separate claim, not the returned money.",
+   "where_filed": "Decedent's bank (direct-deposit reclamation) / SSA",
+   "who_files": "Family / Personal Representative, with the bank"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "direction": "due_by",
+    "months": 24,
+    "plain": "Must apply within 2 years of death or it is permanently forfeited",
+    "type": "months_after_death"
+   },
+   "id": "ssa_255_lump_sum",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Apply for the SSA $255 lump-sum death payment",
+   "prompt": false,
+   "source_note": "Report §1.2 ($255 block) and deadline table (2 years row).",
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "what_for": "One-time $255 payment to an eligible spouse (living with decedent, or eligible on their record) or eligible child. Not automatic — the funeral home does not file it.",
+   "where_filed": "SSA by phone 1-800-772-1213 or in person",
+   "who_files": "Surviving spouse or eligible child",
+   "source_url": "https://www.ssa.gov/personal-record/when-someone-dies/lump-sum-death-payment",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — retroactivity is limited",
+    "type": "none"
+   },
+   "id": "ssa_survivor_benefits",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Apply for SSA survivor benefits",
+   "prompt": true,
+   "source_note": "Report §1.2 (survivor benefits paragraph).",
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "what_for": "Monthly survivor benefits are separate from the $255 and much larger. Apply promptly — some claims pay only from application date, with limited retroactivity (generally up to 6 months).",
+   "where_filed": "SSA by phone 1-800-772-1213 or in person",
+   "who_files": "Surviving spouse / eligible family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "credit_reports_pull",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Pull the decedent's credit reports (discovery)",
+   "prompt": true,
+   "source_note": "Report §1.2 (pull the credit reports) and §3.6 item 3 (discovery mitigations).",
+   "triggers": {
+    "any": [
+     "had_bank_account",
+     "had_credit_card"
+    ]
+   },
+   "what_for": "Lists accounts the family may not know exist — the discovery step for unknown cards, loans and accounts.",
+   "where_filed": "annualcreditreport.com / by mail to the bureaus",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "File in week 1-2; responses can take up to 90 days",
+    "type": "none"
+   },
+   "id": "naic_policy_locator",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "NAIC Life Insurance Policy Locator search",
+   "prompt": true,
+   "source_note": "Report §1.2 (NAIC locator, 90-day response) and §3.6 item 3. Locator mechanics added 2026-11-12 from the hidden-rules bundle §5.5 §5.5.",
+   "triggers": {},
+   "what_for": "Free national search for life insurance policies and annuities nobody knew about. Insurers have up to 90 days to respond — file early. Silence does not mean 'no policy': the locator is not a database — participating insurers search their own records and contact you ONLY if a policy is found AND you are the beneficiary or legally authorized. It is free; never pay a service to submit it.",
+   "where_filed": "NAIC Life Insurance Policy Locator (online)",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "va_notification",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Notify the VA — burial benefits / survivor pension check",
+   "prompt": true,
+   "source_note": "Report §1.2 (employer/pension/VA block) and §1.3 (government long tail). VA claim clocks added 2026-11-12 from the hidden-rules bundle §5.1; the DIC rate was deliberately NOT carried (bundle could-not-verify listrried (bundle could-not-verify list).",
+   "triggers": {
+    "all": [
+     "was_veteran"
+    ]
+   },
+   "what_for": "For a veteran: check burial benefits and survivor pension; DD-214 required. VA money is claim-driven — nothing arrives automatically, and three clocks matter: the burial allowance for a NON-service-connected death must be claimed within 2 years of the burial (service-connected: no deadline); ACCRUED benefits (money the VA owed the veteran at death) must be claimed within 1 year; and filing DIC or the Survivors Pension within 1 year of the death preserves payment back to the month of death. (No DIC dollar rate is printed here — rates change yearly; VA.gov's current table governs.)",
+   "where_filed": "Department of Veterans Affairs",
+   "who_files": "Family",
+   "source_url": "https://www.va.gov/burials-memorials/veterans-burial-allowance/",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6",
+    "type": "none"
+   },
+   "id": "medicare_medicaid_notice",
+   "issuer": "federal",
+   "kind": "call",
+   "name": "Notify Medicare / Medicaid and state benefit programs",
+   "prompt": false,
+   "source_note": "Report §1.3 (government long tail: Medicare/Medicaid, overpayments repaid).",
+   "triggers": {
+    "all": [
+     "on_medicare"
+    ]
+   },
+   "what_for": "Ends coverage correctly; benefit overpayments after death must be repaid. In California the state program is Medi-Cal, and it carries its own notice clock — see the DHCS notice entry in this catalog (90 days).",
+   "where_filed": "Medicare / DHCS (Medi-Cal — California's Medicaid program)",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Early in administration — before the estate account and any 1041",
+    "type": "none"
+   },
+   "id": "ein_application",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Get an EIN for the estate (IRS, online, free)",
+   "prompt": true,
+   "source_note": "Report §1.4 (estate income tax: EIN free online) and §1.2 (estate account needs EIN).",
+   "triggers": {
+    "any": [
+     "opens_probate",
+     "estate_income_over_600"
+    ]
+   },
+   "what_for": "The estate is a separate taxpayer; the EIN is needed for the estate bank account and for Form 1041 if estate income reaches $600.",
+   "where_filed": "IRS online EIN application",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6, once Letters exist",
+    "type": "none"
+   },
+   "id": "usps_forwarding",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "USPS mail forwarding for the deceased (in person, needs court Letters)",
+   "prompt": false,
+   "source_note": "Report §1.2 (mail block: Letters requirement, 12-month forwarding).",
+   "triggers": {
+    "all": [
+     "has_letters"
+    ]
+   },
+   "what_for": "Forwarding is an asset-discovery tool, not housekeeping. A full change-of-address for a deceased person requires court Letters of Authority (a death certificate alone is insufficient), in person at the post office. Forwarding lasts 12 months, extendable for pay.",
+   "where_filed": "Post office, in person",
+   "who_files": "Personal Representative with Letters"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Weeks 2-6",
+    "type": "none"
+   },
+   "id": "passport_return",
+   "issuer": "federal",
+   "kind": "task",
+   "name": "Return the decedent's passport to the State Department",
+   "prompt": false,
+   "source_note": "Report §1.3 (government long tail: passport return).",
+   "triggers": {
+    "all": [
+     "had_passport"
+    ]
+   },
+   "what_for": "Part of the government long tail: cancel/return passport, driver's licence, voter registration.",
+   "where_filed": "US Department of State, by mail",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "day": 15,
+    "direction": "due_by",
+    "month": 4,
+    "plain": "April 15 of the year after death (Form 4868 extends filing, not payment)",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "id": "final_form_1040",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Final income tax return — Form 1040 (Jan 1 to date of death)",
+   "prompt": false,
+   "source_note": "Report §1.4 (final income tax return block) and deadline table. Qualifying-surviving-spouse rule added 2026-11-12 from the hidden-rules bundle §9.1 (26 USC 2(a)).",
+   "triggers": {
+    "any": [
+     "had_job",
+     "decedent_received_ssa",
+     "had_pension"
+    ]
+   },
+   "what_for": "The decedent's final return, due on the normal date — April 15 of the year after death. If the decedent had not filed the prior year, that return is also due. Form 1310 if claiming a refund as a non-court-appointed person; Form 56 notifies the IRS of the fiduciary relationship. Filing status, in plain terms: for the year of death the survivor is treated as married all year and files jointly. After that, 'qualifying surviving spouse' keeps the joint brackets for two more years ONLY if there is a dependent child living in the home — with no dependent child, the survivor files as single the very next year, and the bracket shock arrives with that first tax bill. Plan for it in the first year, not the second.",
+   "where_filed": "IRS",
+   "who_files": "Surviving spouse or Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "day": 15,
+    "direction": "due_by",
+    "month": 4,
+    "plain": "April 15 for a calendar-year estate; otherwise 15th day of 4th month after tax-year end",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "id": "form_1041",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Estate income tax return — Form 1041",
+   "prompt": false,
+   "source_note": "Report §1.4 (estate income tax block: $600 threshold, due-date rule).",
+   "triggers": {
+    "all": [
+     "estate_income_over_600"
+    ]
+   },
+   "what_for": "The estate is a separate taxpayer. File Form 1041 if estate gross income is $600 or more in the tax year. Due the 15th day of the 4th month after the estate's tax-year end (April 15 for calendar-year estates).",
+   "where_filed": "IRS (needs the estate EIN)",
+   "who_files": "Personal Representative (fiduciary)"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "direction": "due_by",
+    "months": 9,
+    "plain": "Due 9 months after death when required",
+    "type": "months_after_death"
+   },
+   "id": "form_706",
+   "issuer": "federal",
+   "kind": "form",
+   "name": "Federal estate tax return — Form 706",
+   "prompt": false,
+   "source_note": "Report §1.4 (federal estate tax block: thresholds, 9 months).",
+   "triggers": {
+    "all": [
+     "gross_estate_over_estate_tax_threshold"
+    ]
+   },
+   "what_for": "Only if gross estate plus adjusted gifts exceed $15M (2026 deaths; $13.99M for 2025). Included so the pack can reassure ordinary families it does NOT apply to them.",
+   "where_filed": "IRS",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Immediately — first hours",
+    "type": "none"
+   },
+   "id": "pronouncement",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Legal pronouncement of death",
+   "prompt": true,
+   "source_note": "Report §1.1, first-48-hours table. Donor-registry rule added 2026-11-12 from the hidden-rules bundle §7.6 (Revised Uniform Anatomical Gift Act, both states).",
+   "triggers": {},
+   "what_for": "Nothing else — certificate, funeral home transport — can proceed without it. One first-hours fact: if the person was a registered organ donor, that authorization is legally final — the hospital and the procurement organization will check the registry, and the family cannot overrule a registered gift. Knowing this before the hospital conversation is kinder than learning it during.",
+   "where_filed": "At place of death",
+   "who_files": "Hospice nurse, hospital staff, or 911 responders (unexpected death at home)"
+  },
+  {
+   "cost": "NFDA 2023 medians: $8,300 viewing+burial, $6,280 viewing+cremation (excluding cemetery costs)",
+   "deadline_rule": {
+    "plain": "First 24-48 hours",
+    "type": "none"
+   },
+   "id": "funeral_arrangements",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Contact a funeral home (transport, disposition, death record filing)",
+   "prompt": true,
+   "source_note": "Report §1.1 (funeral home role and limits; FTC Funeral Rule; NFDA medians). Funeral Rule rights added 2026-11-12 from the hidden-rules bundle §8.1–8.2 (FTC, 16 CFR Part 453, primary).",
+   "triggers": {},
+   "what_for": "Funeral home transports, arranges burial/cremation, files the death record, helps order certified copies, and usually reports the death to SSA (give them the SSN). It does NOT apply for benefits, open probate, or close accounts. The cemetery's own rules (vault requirements, markers, timing) come from the cemetery, not from the law — get them in writing before the day. Your federal Funeral Rule rights at the arrangement conference (16 CFR Part 453): you may buy ONLY the goods and services you want (only the basic services fee is non-declinable); you are entitled to the written General Price List before arrangements begin and prices by phone on request; you may bring a casket bought elsewhere and the home must accept it with NO handling fee; direct cremation needs no casket (an alternative container must be offered); and no law requires embalming, or a burial vault — a vault condition is the cemetery's private rule, which is the line above.",
+   "where_filed": "Funeral home of family's choice; FTC Funeral Rule: prices by phone, itemised General Price List to keep, buy only items wanted",
+   "who_files": "Family, with the funeral home",
+   "source_url": "https://www.consumer.ftc.gov/articles/ftc-funeral-rule",
+   "source_kind": "official"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 48 hours, then ongoing",
+    "type": "none"
+   },
+   "id": "secure_home",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Secure home, car, pets, valuables; collect and keep all mail",
+   "prompt": true,
+   "source_note": "Report §1.1 (secure home/pets/mail row) and §3.6 item 3 (mail as discovery). Pet-status rule added 2026-11-12 from the hidden-rules bundle §7.7. California adaptation: pet-trust section is §15212 (Probate Code), carried from the statute book for the Order-Gate click-verification pass.",
+   "triggers": {},
+   "what_for": "Lock the house, care for pets, and keep every piece of mail — mail is the discovery system for accounts nobody knows about. The pets, legally: a pet is property. It passes under the will's residuary clause or intestacy, and money left 'to the pet' in a will is not enforceable — the enforceable instrument is a pet trust, made during life (California: Probate Code §15212 — a trust for the care of an animal, lasting until the last covered animal's death). In the first days, what matters is a named human who takes the animal now.",
+   "where_filed": "Decedent's home",
+   "who_files": "Family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "find_will_documents",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Find the will and authority documents",
+   "prompt": true,
+   "source_note": "Report §1.2 (find the will / authority documents). California adaptation 2026-11-12: the Indiana safe-deposit queue does not exist here; California's door is Probate Code §331 (will, burial instructions, policies only, in an officer's presence) and §8200 (custodian delivers the will to the court clerk within 30 days). Section wording flagged for the Order-Gate click-verification pass.",
+   "triggers": {},
+   "what_for": "Locate will, trust, deeds, titles, insurance policies, bank/retirement statements, tax returns, SSN card, marriage/birth certificates, DD-214 if a veteran. Who may act depends on these. THE SAFE-DEPOSIT BOX RULE (Prob. Code §331): after the death, the bank may let the people the statute names open the box in a bank officer's presence — but only three things may come out before a representative is appointed: the will, burial instructions, and life insurance policies. Nothing else leaves the box until the court appoints someone. And a second clock nobody mentions: whoever holds the person's original will must deliver it to the clerk of the superior court within 30 days after learning of the death (§8200) — leaving it in a drawer is itself a legal exposure, and a copy goes to the executor named in it.",
+   "where_filed": "The house; the clerk of the superior court of their county, if a will was deposited there for safekeeping",
+   "who_files": "Family / prospective Personal Representative",
+   "hidden_rule": true
+  },
+  {
+   "cost": "Certified-mail postage",
+   "deadline_rule": {
+    "plain": "Week 2 — early notice shrinks the identity-theft window",
+    "type": "none"
+   },
+   "guard": "Keep the letter's SSN hand-written on the printed copy only — never stored in the app (report §3.2 / §4.2 pattern).",
+   "id": "credit_bureau_notice",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Credit bureau deceased-notice letter (Equifax / Experian / TransUnion)",
+   "prompt": true,
+   "source_note": "Report §1.2 (three credit bureaus block, incl. addresses, one-vs-three disagreement, verify-all-three advice).",
+   "triggers": {
+    "any": [
+     "had_bank_account",
+     "had_credit_card",
+     "has_mortgage"
+    ]
+   },
+   "what_for": "Puts a 'deceased — do not issue credit' notation on the credit files to block deceased identity theft. Bureau guidance: notify ONE bureau and it notifies the other two (TransUnion typically notes within 5 business days). Some state AG guidance says mail all three; prudent practice per report: mail one, then verify all three files a few weeks later. The notation does NOT close existing accounts.",
+   "where_filed": "By mail, certified with return receipt, with a COPY of the death certificate (never the original) + legal name, SSN, DOB, date of death. Equifax P.O. Box 105139, Atlanta GA 30348-5139; Experian P.O. Box 4500, Allen TX 75013; TransUnion P.O. Box 2000, Chester PA 19016",
+   "who_files": "Spouse or Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First days to first two weeks",
+    "type": "none"
+   },
+   "id": "employer_notify",
+   "issuer": "private",
+   "kind": "call",
+   "name": "Notify the employer (HR) — final pay, group life, retirement, COBRA",
+   "prompt": true,
+   "source_note": "Report §1.1 (notify employer row) and §1.2 (employer/pension block). COBRA/HSA/FSA detail added 2026-11-12 from the hidden-rules bundle §3.6–3.8 (29 USC 1162/1165/1166; IRS Pub 969). Final pay in California: unpaid compensation the employer owed the person who died can be collected by the surviving spouse (or the guardian/conservator of minor children) under Probate Code §§13600–13601, paid on affidavit outside probate up to the statutory cap — see the spousal-compensation entry in this catalog.",
+   "triggers": {
+    "all": [
+     "had_job"
+    ]
+   },
+   "what_for": "Triggers final pay, accrued leave, group life insurance, 401(k)/pension beneficiary claims, and dependent-coverage (COBRA) deadlines. Ask about coverage deadlines in writing — loss of dependent coverage is a real penalty. Two clocks hide inside this call. COBRA: a spouse or dependent on the deceased's employer plan is entitled to 36 months of continuation coverage; the election window is at least 60 days to elect (from the later of the coverage loss or the election notice), the first premium is due within 45 days of electing, and once elected and paid the coverage is retroactive to the day after group coverage ended. Miss the 60 days and 36 months of coverage are gone for good. (Federal COBRA generally covers employers with 20+ employees.) And ask about savings accounts the same week: an HSA passes to a spouse beneficiary as the spouse's own HSA, tax-free (a non-spouse inherits its value as taxable income that year); an FSA can only reimburse expenses incurred BEFORE the death, inside the plan's run-out window — the rest is forfeited. California's final-paycheck path does not wait for probate in the common case: the surviving spouse collects unpaid compensation directly from the employer under §§13600–13601 (see the catalog entry). If there is no spouse, the representative claims wages with the Letters, or the successors use the §13101 affidavit after its 40 daysIn California, ask HR specifically about unpaid wages and accrued vacation: the surviving spouse may be able to collect them directly under Probate Code §§13600–13601 (see the catalog entry) instead of waiting for a probate that may never be opened.",
+   "where_filed": "Decedent's employer HR / pension administrator",
+   "who_files": "Family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "pension_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the pension administrator",
+   "prompt": true,
+   "source_note": "Report §1.2 (employer/pension block) and §3.2 (pension administrator in the letter family). Election-irrevocability and lost-retirement searches added 2026-11-12 from the hidden-rules bundle §3.5, §5.7§3.5, §5.7.",
+   "triggers": {
+    "all": [
+     "had_pension"
+    ]
+   },
+   "what_for": "Stops pension payments that would have to be repaid and starts any survivor pension claim. Also hunt for LOST retirement money, free: the Department of Labor's Retirement Savings Lost and Found (lostandfound.dol.gov), the PBGC for terminated plans, and a call to every former employer and union hall — survivor benefits and group life are claim-driven; no agency notifies the family.",
+   "where_filed": "Pension plan administrator, by mail with certified death certificate copy",
+   "who_files": "Spouse / Personal Representative",
+   "guard": "THE HIDDEN RULE: the survivor election was made at retirement and is usually IRREVOCABLE — if they chose single-life (the highest monthly amount), the pension pays the survivor $0, permanently, and nothing filed now can change it. Ask the administrator what election is on file before counting on any pension income."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks — after the autopay guard below",
+    "type": "none"
+   },
+   "guard": "Sole-name accounts are typically FROZEN on notification — move essential autopays (mortgage, insurance, utilities) first, or they will bounce (report §1.2 and §3, unmet need 5a).",
+   "id": "bank_notify_close",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Bank notification and account closing (per bank account)",
+   "prompt": true,
+   "repeat_by": "bank_account_count",
+   "source_note": "Report §1.2 (banks block: freeze warning, joint-account rule).",
+   "triggers": {
+    "all": [
+     "had_bank_account"
+    ]
+   },
+   "what_for": "Notifies the bank, closes or retitles sole-name accounts with a certified certificate. Joint-with-survivorship accounts pass to the survivor — the bank removes the deceased name on presentation of a certificate.",
+   "where_filed": "Each bank, in person or by mail with certified death certificate",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "After appointment (Letters) and EIN",
+    "type": "none"
+   },
+   "id": "estate_bank_account",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Open an estate bank account (needs EIN + Letters of Authority)",
+   "prompt": false,
+   "source_note": "Report §1.2 (estate account needs EIN + Letters).",
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "what_for": "The account estate bills are paid from, once the Personal Representative has an EIN and Letters.",
+   "where_filed": "Any bank — opened with the estate's EIN and the representative's Letters, or, in an affidavit case, presented with the §13101 small-estate affidavit",
+   "who_files": "Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First two weeks",
+    "type": "none"
+   },
+   "id": "credit_card_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Credit card issuer notification (per card)",
+   "prompt": true,
+   "repeat_by": "credit_card_count",
+   "source_note": "Report §1.2 (credit cards block: notify each issuer, no general family liability). Authorized-user rule added 2026-11-12 from the hidden-rules bundle §4.3 (CFPB). California adaptation: community-property liability framing (Fam. Code §§910, 913) replaces the Michigan/Indiana sentence.",
+   "triggers": {
+    "all": [
+     "had_credit_card"
+    ]
+   },
+   "what_for": "Notify each issuer, close the card to new charges, request the date-of-death balance. Debts are paid from the estate in statutory priority — but California IS a community-property state, so a surviving spouse's position is different from most states: community property answers for a spouse's debts (Family Code §910), while the survivor's own separate property generally does not (§913). Read the community-property and family-debt entries in this catalog before assuming any card is, or is not, the family's problem.",
+   "where_filed": "Each card issuer, phone then written confirmation",
+   "who_files": "Spouse / Personal Representative",
+   "guard": "AUTHORIZED USER ≠ LIABLE: a person who was only an authorized user on the card never signed the agreement and does not owe the balance — but their right to USE the card ended at the holder's death, and continuing to charge on it can be treated as unauthorized use. A JOINT holder or co-signer, by contrast, owes the whole balance."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months; do not let years pass (escheatment)",
+    "type": "none"
+   },
+   "id": "life_insurance_claim",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Life insurance claim (per policy)",
+   "prompt": false,
+   "repeat_by": "life_insurance_policy_count",
+   "source_note": "Report §1.3 (life insurance block) and deadline table (~3 years dormancy row). Designation rules added 2026-11-12 from the hidden-rules bundle §1.1, §1.4, §1.5.",
+   "triggers": {
+    "all": [
+     "had_life_insurance"
+    ]
+   },
+   "what_for": "File each policy separately (personal + employer group). Needs certified certificate, claimant form, beneficiary ID/policy number. No universal filing deadline, but unclaimed benefits are eventually escheated to the state (typically after ~3 years' dormancy); straightforward claims typically pay 30-60 days after complete proof of loss.",
+   "where_filed": "Each insurer, claimant statement + certified death certificate",
+   "who_files": "Named beneficiary",
+   "guard": "THE FORM BEATS THE WILL: the insurer pays whoever is named on its beneficiary form, even if the will says someone else. And for ERISA plans (401(k)s, employer pensions), divorce alone does NOT remove an ex-spouse from the form — federal law overrides state revocation statutes (Egelhoff; Kennedy). Check every designation, on every policy and plan, before assuming where the money goes. California's divorce-revocation rule (Prob. Code §6122) reaches the WILL; a former spouse left on a life-insurance, POD/TOD or other non-probate designation can STAY there until the form itself is changed. 'The divorce took care of it' is the expensive sentence in California too."
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — vacancy limits can bite at 30-60 days",
+    "type": "none"
+   },
+   "id": "home_insurance_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the homeowner's insurance company",
+   "prompt": true,
+   "source_note": "Report §1.3 (home insurance block: vacancy surprise).",
+   "triggers": {
+    "all": [
+     "owned_home"
+    ]
+   },
+   "what_for": "Coverage for a vacant/unoccupied house can be limited after 30-60 days under many policies — check the policy. Keep paying premiums from the estate; theft/vandalism risk rises for empty houses. The hidden rule inside this one: under the standard homeowners form, once a house has been VACANT for more than 60 consecutive days, losses from vandalism and glass breakage are excluded entirely, and freezing damage is covered only if the family kept heat on or shut off and drained the water. 'Vacant' (no people AND no furnishings) is stricter than 'unoccupied' — emptying the house for sale can itself create the vacancy. Carriers vary (30–60 days); the deceased's own policy controls.",
+   "where_filed": "Home insurer",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months, before any driving or title transfer",
+    "type": "none"
+   },
+   "id": "auto_insurance_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the auto insurance company",
+   "prompt": false,
+   "source_note": "Standard insurer practice; California is a tort (at-fault) state — there is no no-fault PIP layer to unwind. Verified for this pack 2026-11-11.",
+   "triggers": {
+    "all": [
+     "had_vehicle"
+    ]
+   },
+   "what_for": "If they kept driving, or anyone might, the policy and the liability have to be re-papered now; if the vehicle is being transferred, the title route (probate, affidavit, or survivor) comes first at the DMV. California is an at-fault state with financial-responsibility law: keep coverage in force until the vehicle is re-titled and re-insured by its new owner, so a crash in the gap cannot reach the estate.",
+   "where_filed": "Auto insurer",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months; photos before storage lapses",
+    "type": "none"
+   },
+   "id": "digital_accounts",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Digital accounts — email first, then Apple/Google, social, cloud",
+   "prompt": false,
+   "source_note": "California adopted the Revised Uniform Fiduciary Access to Digital Assets Act in 2016, effective January 1, 2017. Provider handling still varies in practice. Verified for this pack 2026-11-11 (the Act's Probate Code part placement is on the Order-Gate click-verification list).",
+   "triggers": {
+    "all": [
+     "had_digital_accounts"
+    ]
+   },
+   "what_for": "California's own digital-assets law — the Revised Uniform Fiduciary Access to Digital Assets Act, adopted in California in 2016 and in force since January 1, 2017 — is the authority a personal representative uses with providers: an online-tool direction the person set comes first, then the will or trust, then the provider's terms. A provider may demand a certified death certificate, the Letters, and an affidavit. Rescue the photos and the family papers before closing anything; keep the phone and email alive until every other account is settled. What the representative can actually reach: the act gives the representative the CATALOGUE of communications and the other digital assets — the CONTENT of messages only if the person consented (online tool or estate documents) or a court orders it. Expect a list of correspondents, not the inbox. What the representative can actually reach: California's",
+   "where_filed": "Each platform's legacy/memorialisation process, with death certificate + proof of authority",
+   "who_files": "Fiduciary (Personal Representative) / family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Promptly — and keep payments current",
+    "type": "none"
+   },
+   "id": "mortgage_servicer_notify",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Notify the mortgage servicer (successor-in-interest letter)",
+   "prompt": true,
+   "source_note": "Report §1.3 (the house / mortgage block: Garn-St Germain, successor in interest, HECM exception). Edges and reverse-mortgage mechanics added 2026-11-12 from the hidden-rules bundle §2.3–2.5",
+   "triggers": {
+    "all": [
+     "owned_home",
+     "has_mortgage"
+    ]
+   },
+   "what_for": "Under Garn-St Germain a lender cannot enforce a due-on-sale clause for a transfer to a relative on the borrower's death, and a successor in interest can generally continue payments — but the lender will not talk to you until you prove death + succession. Keep paying taxes, insurance and the mortgage meanwhile. (Reverse mortgages are the exception: the loan becomes due on death.) The protections have edges the family should know: the relative and spouse/child exemptions carry an occupy or intend to occupy condition (12 CFR 191.5); a transfer to an unrelated friend is NOT protected; the protection blocks acceleration for the transfer only — missed payments can still foreclose; and inheriting does not make an heir personally liable unless they assume or refinance. Once the servicer confirms you as successor in interest (death certificate + proof of ownership), federal rules (Regulation X, 12 CFR 1024.31/1024.38) require it to treat you like a borrower — statements, error notices, loss-mitigation review — even without a loan assumption. IF IT IS A REVERSE MORTGAGE, everything flips: the loan comes due at the last borrower's death; expect a due-and-payable notice, about 30 days to state the family's course, and extensions reaching roughly a year at most — but the loan is non-recourse (heirs never owe more than the home's value) and an underwater home can be settled at 95% of current appraised value (24 CFR 206.125).",
+   "where_filed": "Mortgage servicer, with death certificate and proof of succession",
+   "who_files": "Surviving spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months",
+    "type": "none"
+   },
+   "id": "utilities_transfer_close",
+   "issuer": "private",
+   "kind": "letter",
+   "name": "Transfer or close home utilities",
+   "prompt": false,
+   "source_note": "Report §1.3 (utilities block). California adaptation: Indiana's winter moratorium (IC 8-1-2-121) does not exist here and is NOT carried; California utility protections are program-based — flagged, not encoded.",
+   "triggers": {
+    "all": [
+     "had_utilities"
+    ]
+   },
+   "what_for": "Transfer (do not simply cancel) utilities if anyone lives there or the house must be heated/secured. Get final bills in the deceased's name sent to the estate. California has no blanket winter shutoff moratorium of the kind some states print — protections here are program-based (energy-assistance and medical-baseline programs, utility-run deceased-account processes). Ask each utility, in writing, what it offers this household; do not assume a shutoff ban exists.",
+   "where_filed": "Each utility, in writing",
+   "who_files": "Spouse / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "First 1-3 months — charges continue until cancelled",
+    "type": "none"
+   },
+   "id": "subscriptions_cancel",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Cancel subscriptions and recurring services",
+   "prompt": false,
+   "source_note": "Report §1.3 (utilities/subscriptions block).",
+   "triggers": {
+    "all": [
+     "had_subscriptions"
+    ]
+   },
+   "what_for": "Streaming, gym, memberships and apps keep charging until cancelled.",
+   "where_filed": "Each service",
+   "who_files": "Family / Personal Representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Cancel LAST — after banks/2FA are settled",
+    "type": "none"
+   },
+   "guard": "Cancelling the phone early is one of the three most expensive DIY sequencing errors in the report (§3 unmet need 5b).",
+   "id": "phone_carrier",
+   "issuer": "private",
+   "kind": "call",
+   "name": "Phone carrier — keep the number alive last, then cancel or transfer",
+   "prompt": false,
+   "source_note": "Report §1.3 (phone plan block) and §3.6/§3 unmet need 5.",
+   "triggers": {
+    "all": [
+     "had_phone_plan"
+    ]
+   },
+   "what_for": "The deceased's phone receives 2-factor codes for banks and email; a locked phone can strand photos and account recovery. Preserve the device (do not factory-reset), keep the number until financial accounts are settled, then cancel.",
+   "where_filed": "Carrier",
+   "who_files": "Spouse / account holder family"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "Any time in the first months",
+    "type": "none"
+   },
+   "id": "dma_do_not_contact",
+   "issuer": "private",
+   "kind": "task",
+   "name": "Register on the DMA Deceased Do Not Contact list",
+   "prompt": false,
+   "source_note": "Report §1.2 (mail block: DMA list).",
+   "triggers": {},
+   "what_for": "Cuts marketing mail addressed to the deceased (effect in ~3 months).",
+   "where_filed": "DMA Deceased Do Not Contact registry (free)",
+   "who_files": "Family"
+  },
+  {
+   "cost": "$26 per certified copy (California Department of Public Health — Vital Records, fee effective January 1, 2026 under AB 64). Order from CDPH-VR or from the county recorder/clerk in the county where the death occurred; either way the state fee is $26 a copy.",
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {},
+   "id": "ca_death_certificates",
+   "issuer": "state",
+   "kind": "certificate",
+   "name": "Certified copies of the California death certificate",
+   "prompt": true,
+   "source_kind": "official",
+   "source_url": "https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records-Fees.aspx",
+   "source_note": "CDPH Vital Records fees page (cdph.ca.gov), verified 2026-11-11: effective January 1, 2026 a certified copy of a death record (form VS 112) costs $26; the fee is kept as a search fee if no record is found. County recorder/clerk offices in the county of death sell the same record.",
+   "what_for": "Every bank, insurer, agency and court will ask for one, and many keep the copy they are given. Order more than feels reasonable — ten to fifteen is a common working number — and count them against the institutions on the queue. California funeral homes usually order the first batch with the family's authorization; the tracker in this app counts ordered, received, and who holds each one.",
+   "where_filed": "CDPH Vital Records (form VS 112) or the county recorder/clerk of the county of death",
+   "who_files": "Any family member with a direct and tangible interest"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {},
+   "id": "ca_voter_cancel",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Cancel the voter registration",
+   "prompt": true,
+   "source_note": "County elections officials remove deceased voters from the rolls on notice from the family or the state's death records match (Elections Code list maintenance). Verified for this pack 2026-11-11 — link being verified.",
+   "what_for": "A live registration in a dead person's name is an open door for confusion and for fraud; the county elections office removes it on notice with a copy of the death certificate. California also matches its rolls against death records, but a family's own notice is faster and certain.",
+   "where_filed": "The elections office / registrar of voters of the county where they were registered",
+   "who_files": "Any family member"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_county_probate_court",
+   "issuer": "state",
+   "kind": "task",
+   "name": "POINTER — find your county superior court (probate division)",
+   "prompt": true,
+   "source_note": "Pointer entry (design rule: county doors are routed to, not encoded). Probate in California sits in the superior court of each county (venue: Prob. Code §7050 — the county where the person lived, or, for a nonresident, a county where their property sits). Verified 2026-11-11.",
+   "what_for": "Probate in California lives in the probate division of the superior court of the county where the person lived — one court per county, but 58 of them, each with its own local rules, filing windows and probate examiner's notes. This app does not pretend to encode 58 courthouses. Find your county's superior court probate page (the California Courts site lists every county court), read its probate local rules, then enter the court's address and phone in this case's facts sheet, where they stay for the whole case.",
+   "where_filed": "The superior court, probate division, of the county where they lived (entered into the case facts)",
+   "who_files": "Whoever will file"
+  },
+  {
+   "cost": "The first-petition filing fee stands on the statewide civil fee schedule WITH county additions (some counties add a courthouse-construction surcharge, and the probate examiner / investigation charges are their own lines) — the clerk's figure is the local one; enter it in the case when you learn it.",
+   "deadline_rule": {
+    "plain": "As soon as the family is ready — most other doors wait behind the Letters",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_probate_open",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Open the estate — Petition for Probate (Judicial Council form DE-111)",
+   "prompt": true,
+   "county_variable": true,
+   "source_note": "Judicial Council form DE-111 (Petition for Probate) and Probate Code §§8000 ff. (petition), 8400 ff. (appointment), 8480 ff. (bond), 10400 ff. (Independent Administration of Estates Act — full vs limited authority). Fee framing follows the design rule: the statewide schedule carries county surcharges, so no single statewide figure is printed. Verified 2026-11-11.",
+   "what_for": "California probate opens with form DE-111 in the superior court of the county where the person lived. The petition asks for Letters Testamentary (a will names the executor) or Letters of Administration (no will, or no named executor able to serve). Three choices inside this filing decide the shape of the whole case: (1) BOND — required unless the will waives it or every beneficiary waives it in writing and the court approves; (2) AUTHORITY — full authority under the Independent Administration of Estates Act lets the representative do most acts without returning to court, while LIMITED authority means real estate cannot be sold or borrowed against without a court order; (3) the inventory will be appraised in part by a court-appointed PROBATE REFEREE — California's system, and the reason the inventory entry in this catalog carries its own clock.",
+   "where_filed": "The superior court, probate division, of the county where they lived",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": "No filing fee (it is not filed with the court); a certified copy of the death certificate must be attached, and a holder may charge its own copy/processing charges",
+   "deadline_rule": {
+    "days": 40,
+    "direction": "not_before",
+    "plain": "Opens = the 40th day after the death (§13101 — at least 40 days must have passed)",
+    "type": "days_after_death"
+   },
+   "triggers": {
+    "all": [
+     "estate_within_small_estate_limit"
+    ],
+    "not": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_small_estate_affidavit",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Small-estate affidavit — collect personal property without opening probate (§§13100–13101)",
+   "hidden_rule": true,
+   "source_kind": "official",
+   "source_url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/de300.pdf",
+   "source_note": "Probate Code §§13100–13101 and Judicial Council form DE-300 (Rev. April 28, 2025), the official threshold table: the §13100 ceiling is $208,850 for deaths on or after April 1, 2025 ($184,500 for deaths April 1, 2022 – March 31, 2025; $166,250 before April 1, 2022), adjusted triennially under §890 — next adjustment April 1, 2028. Verified 2026-11-11 on courts.ca.gov and leginfo. STALENESS FLAG: other official pages lag the statute — the DMV's how-to page still prints a $150,000 figure and DMV form REG 5 (Rev. 12/2024) prints the two older spans; DE-300 and the statute govern.",
+   "what_for": "California's no-court route for smaller estates: a sworn affidavit under §13101, presented straight to whoever holds the property (bank, brokerage, employer, DMV). The measure (§13100): the GROSS value of the person's California real AND personal property — not counting the property §13050 excludes (joint-tenancy and survivorship property, POD accounts, property passing to a spouse under §13500, certain vehicles/vessels, and similar) and not counting property being claimed by a §13151 primary-residence petition — must not exceed $208,850 for a death on or after April 1, 2025 (the figure changes with the date of death: $184,500 in the April 2022–March 2025 span, $166,250 before). At least 40 days must have passed since the death, no probate may be opened or pending, and a certified death certificate is attached. Unlike Indiana, this affidavit CAN reach real property interests that fit inside the measure — but a house usually breaks the ceiling on its own, which is why §§13151 and 13200 exist below. Taking property by affidavit does not erase the person's debts: the one who takes remains liable for the decedent's unsecured debts, up to the value received — do not spend affidavit money until the debt picture is known.",
+   "where_filed": "Presented to each holder of the property — not filed with the court",
+   "who_files": "A successor entitled to the property (the affiant — named in the case as the responsible person)"
+  },
+  {
+   "cost": "A court filing — the fee stands on the statewide schedule with county additions; the clerk's figure is the local one; enter it in the case.",
+   "deadline_rule": {
+    "days": 40,
+    "direction": "not_before",
+    "plain": "Opens = the 40th day after the death (§13151)",
+    "type": "days_after_death"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "ca_primary_residence_within_13151_limit"
+    ],
+    "not": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_primary_residence_petition",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Petition to succeed to the primary residence (form DE-310, §13151)",
+   "county_variable": true,
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?chapter=4&division=8.&lawCode=PROB&part=1.",
+   "source_note": "Probate Code §13151 (chapter 4 text read on leginfo, 2026-11-11) and Judicial Council form DE-310; amounts cross-checked on form DE-300 (Rev. April 28, 2025): the primary-residence ceiling is $750,000 for deaths on or after April 1, 2025; it was $184,500 in the April 2022 – March 2025 span, when the petition reached any real property — AB 2016 (2024) both raised the figure and narrowed the procedure to the primary residence. HEDGE: how the $750,000 residence cap interacts with the §13100 estate ceiling for a mixed estate is flagged for the second-pass verification; the entry below says so on its face.",
+   "what_for": "The middle door, built for California housing prices: when the estate's real property is the home the person lived in, and its gross value is $750,000 or less (deaths on or after April 1, 2025), the successors petition the superior court on form DE-310 instead of opening a full probate. At least 40 days must have passed since the death. An inventory and appraisal of the residence (probate referee) is attached, interested persons get notice, and the court issues an order determining succession — that order is the new title paper. Two cautions printed plainly: the procedure is ONLY for the primary residence (an investment property or a second home does not fit), and the rest of the estate still has to fit the small-estate measure — a large bank account beside the house can push the family back to full probate; read the current §13151 text, or have the probate examiner's notes in hand, before relying on it for a mixed estate.",
+   "where_filed": "The superior court of the county where they lived (or where the residence is)",
+   "who_files": "The successor(s) to the residence — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": "A court filing — the fee stands on the statewide schedule with county additions; the clerk's figure is the local one; enter it in the case.",
+   "deadline_rule": {
+    "months": 6,
+    "direction": "not_before",
+    "plain": "Opens = six months after the death (§13200 — the affidavit may not be filed sooner)",
+    "type": "months_after_death"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "ca_real_property_within_13200_limit"
+    ],
+    "not": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_real_property_affidavit",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Affidavit for real property of small value (form DE-305, §13200)",
+   "county_variable": true,
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=13200.",
+   "source_note": "Probate Code §13200 (text read on leginfo, 2026-11-11) and Judicial Council form DE-305 (Rev. January 1, 2026); the ceiling is in the official DE-300 table: all California real property in the estate must not exceed $69,625 for deaths on or after April 1, 2025 ($61,500 in the April 2022 – March 2025 span; $55,425 before). The affidavit is recorded in the county where the property sits after filing.",
+   "what_for": "For land or a very small property interest: when ALL of the person's California real property together is worth $69,625 or less (gross value, deaths on or after April 1, 2025), the successors file an affidavit under §13200 — but not before SIX MONTHS have passed since the death. It is filed in the superior court of the county where the person lived (or where the property is), with an inventory and appraisal by a probate referee attached and a certified death certificate; the affidavit states that funeral expenses, last-illness expenses and the person's unsecured debts have been paid, and that no probate is open (or the personal representative consents in writing). Once filed, it is recorded with the county recorder — the recording is what moves the title.",
+   "where_filed": "The superior court (file), then the county recorder (record)",
+   "who_files": "The successor(s) to the real property — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": "A court filing — the fee stands on the statewide schedule with county additions; the clerk's figure is the local one; enter it in the case.",
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "has_surviving_spouse"
+    ]
+   },
+   "id": "ca_spousal_property_petition",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Spousal / domestic partner property petition (form DE-221, §§13500, 13650)",
+   "county_variable": true,
+   "source_kind": "official",
+   "source_url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/de221.pdf",
+   "source_note": "Judicial Council form DE-221 (Spousal or Domestic Partner Property Petition) and Probate Code §13500 (property passing to a surviving spouse or registered domestic partner passes without administration) with §13650 (the petition procedure) and §§100–101 (what already belongs to the survivor). No dollar ceiling appears in §13500 — none is printed. Verified 2026-11-11.",
+   "what_for": "California's community-property shortcut, and the most useful single filing for a surviving spouse or registered domestic partner. Under §13500, property passing to the survivor passes WITHOUT administration — no probate required at all. The DE-221 petition asks the court for either or both of two orders: (1) that specific property passing to the survivor does so without administration, and (2) CONFIRMATION of property that already belongs to the survivor — their own one-half of the community property and of quasi-community property (§§100–101), which was never the decedent's to give. Banks, title companies and the DMV often want that court order in hand even though the law says the property already passed. There is no dollar cap on this petition and no 40-day wait; the survivor who takes property this way takes it subject to the decedent's debts attached to it — the order settles title, not creditors.",
+   "where_filed": "The superior court of the county where they lived (or where the property is)",
+   "who_files": "The surviving spouse or registered domestic partner — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "has_surviving_spouse",
+     "had_job"
+    ]
+   },
+   "id": "ca_spousal_compensation",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Collect the decedent's unpaid pay directly (§§13600–13601)",
+   "source_kind": "official",
+   "source_url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/de300.pdf",
+   "source_note": "Probate Code §§13600–13601; the cap is in the official DE-300 table (Rev. April 28, 2025): compensation owed the decedent collectible by the surviving spouse must not exceed $20,875 net for deaths on or after April 1, 2025 ($18,450 in the earlier span). Verified 2026-11-11.",
+   "what_for": "A paycheck should never wait for a probate that may never open: under §13600 the employer SHALL pay the surviving spouse (or the guardian/conservator of the decedent's minor children) the compensation the employer owed the person who died — salary, wages, accrued leave payouts — up to $20,875 net for a death on or after April 1, 2025, on the spouse's affidavit alone. Ask the employer for this in writing in the first employer call; it is the employer's duty, not a favour.",
+   "where_filed": "The decedent's employer (payroll), on affidavit",
+   "who_files": "The surviving spouse or registered domestic partner"
+  },
+  {
+   "cost": "A court filing — the set-aside petition stands on the statewide schedule (a lower first-paper line than a full probate petition) with county additions; the clerk's figure is the local one; enter it in the case.",
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "ca_estate_within_set_aside_limit"
+    ],
+    "any": [
+     "has_surviving_spouse",
+     "has_minor_children"
+    ]
+   },
+   "id": "ca_small_estate_set_aside",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Small-estate set-aside for a spouse or minor children (§§6600–6613)",
+   "county_variable": true,
+   "source_kind": "official",
+   "source_url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/de300.pdf",
+   "source_note": "Probate Code §§6600–6613 (set-aside to surviving spouse / minor children); the cap is in the official DE-300 table (Rev. April 28, 2025): net value of the estate must not exceed $107,900 for deaths on or after April 1, 2025. Verified 2026-11-11.",
+   "what_for": "For the smallest estates with a family still standing in them: if the estate's NET value (after the exclusions §13050 names, and as the court measures it) is $107,900 or less (deaths on or after April 1, 2025), the court may SET ASIDE the whole estate to the surviving spouse, or, if there is none, to the minor children — a short court proceeding instead of a full administration. It is a petition, not an affidavit: the court hears it, creditors' interests are weighed, and the resulting order is the family's title paper. Where this fits, it is usually the cleanest door a widow or widower with small means will ever be offered — and the one least often mentioned at the funeral home.",
+   "where_filed": "The superior court of the county where they lived",
+   "who_files": "The surviving spouse or a guardian for the minor children — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "months": 4,
+    "plain": "Claims close under §9100 at the LATER of four months after Letters first issue, or 60 days after notice of administration is mailed or delivered to that creditor — the computed date is the four-month line (check the 60-day line per creditor)",
+    "type": "months_after_appointment"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate"
+    ]
+   },
+   "id": "ca_creditor_notice",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Give notice of administration to creditors — and know the claim bar (DE-157; §§9050, 9100)",
+   "source_kind": "official",
+   "source_url": "https://www.leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=7.&title=&part=4.&chapter=3.&article=",
+   "source_note": "Probate Code §9050 (notice to known or reasonably ascertainable creditors), §9100 (the later-of claim bar), §9103 (late claims, on conditions), and Judicial Council form DE-157 (Notice of Administration to Creditors). §9100 expressly does not extend the one-year outer bar of Code Civ. Proc. §366.2. Verified 2026-11-11 on leginfo.",
+   "what_for": "California has no newspaper-publication bar of the Michigan/Indiana kind — the clock runs from the LETTERS and from actual notice. On appointment, the representative must give notice of administration (form DE-157) to every known or reasonably ascertainable creditor (§9050): skip a creditor the estate knew about, and that creditor's clock may never start. A creditor's claim is barred unless filed by the LATER of (1) four months after Letters were first issued to a general personal representative, or (2) 60 days after the notice was mailed or personally delivered to that creditor (§9100). Two outer walls stand behind this: a late claim can sometimes be let in under §9103 (petition, conditions, no prejudice to distributions already made), and Code of Civil Procedure §366.2 bars most claims arising from the decedent one year after the death regardless — §9100 does not extend it. Do not pay general debts before the claim window has run: a representative who pays a claim that would have been barred can owe the estate the difference.",
+   "where_filed": "Mailed or delivered to each creditor (DE-157); claims are filed with the court and served on the representative",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "months": 4,
+    "plain": "Computed date = four months after Letters were first issued (§8800 — the combined inventory and appraisal must be filed within that window; the court can allow more time)",
+    "type": "months_after_appointment"
+   },
+   "triggers": {
+    "all": [
+     "has_letters"
+    ]
+   },
+   "id": "ca_inventory_appraisal",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Inventory and appraisal (forms DE-160 / DE-161) — four months from Letters (§8800)",
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=8800.",
+   "source_note": "Probate Code §8800 (text read on leginfo, 2026-11-11): the personal representative files the inventory and appraisal within four months after Letters are first issued to a general personal representative; partial inventories are permitted but all must be filed before the period expires. Forms DE-160 (Inventory and Appraisal) and DE-161 (Attachment). California splits the appraising: the representative appraises cash-type assets; the court-appointed probate referee appraises real property and tangible assets.",
+   "what_for": "California's inventory is a two-signature document: the representative appraises the money-like assets (Attachment 1), and an independent PROBATE REFEREE — appointed by the court from a county panel — appraises the house, the land, the vehicles and the tangible things (Attachment 2). The combined DE-160/DE-161 must be filed within four months after Letters first issue; if more property surfaces later, a supplemental inventory follows the same road. Values written here do double duty: inherited property takes a new tax basis equal to its value on the date of death (the 'step-up', 26 USC 1014) — the referee's appraisal is the strongest step-up evidence the heirs will ever hold, so keep it with the deed papers permanently. (No step-up exists for IRAs, 401(k)s or annuities.)",
+   "where_filed": "The superior court where the estate was opened (with the probate referee's appraisal attached)",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "months": 12,
+    "plain": "By twelve months after Letters first issue (eighteen if a federal estate tax return is required) the representative must petition for final distribution OR file a status report saying why the estate cannot yet close (§12200)",
+    "type": "months_after_appointment"
+   },
+   "triggers": {
+    "all": [
+     "opens_probate",
+     "has_letters"
+    ]
+   },
+   "id": "ca_final_distribution",
+   "issuer": "state",
+   "kind": "form",
+   "name": "Close the estate — petition for final distribution, or a status report by the one-year line (§12200)",
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=12200.",
+   "source_note": "Probate Code §12200 (text read on leginfo, 2026-11-11). HONEST LIMIT, printed on purpose: California sets no single statutory 'earliest closing date' — final distribution presupposes the §9100 claim period has run, taxes are handled, and the account (or waivers of account) is ready; the one-year line is the statute's pacing rule, not a promise an estate can close sooner.",
+   "what_for": "The last filing has a pacing rule with teeth: within one year after Letters first issue (18 months if a federal estate tax return is required) the personal representative must either petition for final distribution or file a status report of administration explaining why the estate is not ready and how much longer it needs (§12200). The petition for final distribution carries the report and account (interested persons can waive the account), asks the court to approve the distribution the will or intestacy requires, and the court's order is the paper every heir's title rests on. There is no honest single 'earliest day' to print here: an estate cannot responsibly close before the creditor window has run and the taxes are known — anyone who promises a family a faster fixed date is guessing with the representative's own liability.",
+   "where_filed": "The superior court where the estate was opened",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "has_letters"
+    ]
+   },
+   "id": "ca_vehicle_pr",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Transfer the vehicle title at the DMV — the personal representative route",
+   "source_kind": "official",
+   "source_url": "https://www.dmv.ca.gov/portal/how-to-change-vehicle-ownership-htvr-32",
+   "source_note": "California DMV, 'How to change vehicle ownership' (HTVR 32), read 2026-11-11: a change of ownership must be reported to DMV within 10 days; the estate route uses the Letters and a certified death certificate. The same page's small-estate dollar figure lags the statute — see the REG 5 entry's staleness flag.",
+   "what_for": "With Letters in hand, the representative transfers the title at the DMV: Letters, the certified death certificate, the title (or an application for replacement), and the transfer fee. A death must be reported to the DMV within 10 days of the transfer of ownership. Keep the vehicle insured until the new owner's name is on the title — the gap is where estates get hurt.",
+   "where_filed": "California DMV (field office or online services)",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "days": 40,
+    "direction": "not_before",
+    "plain": "Opens = 40 days after the death (REG 5 requires the owner to have been deceased 40 days or more)",
+    "type": "days_after_death"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "estate_within_small_estate_limit"
+    ],
+    "not": [
+     "opens_probate",
+     "vehicle_joint_full_rights"
+    ]
+   },
+   "id": "ca_vehicle_reg5",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Transfer the vehicle without probate — DMV form REG 5 (affidavit, 40 days)",
+   "hidden_rule": true,
+   "source_kind": "official",
+   "source_url": "https://www.dmv.ca.gov/portal/file/affidavit-for-transfer-without-probate-california-titled-vehicle-or-vessels-only-reg-5-pdf/",
+   "source_note": "DMV form REG 5 (Affidavit for Transfer Without Probate — California-Titled Vehicle or Vessels Only), read 2026-11-11; it works the §13100 affidavit procedure for vehicles/vessels and requires an original death certificate (returned). STALENESS FLAG (hidden-rules layer): REG 5 Rev. 12/2024 prints the two OLDER §13100 spans ($166,250 / $184,500) and the DMV how-to page prints $150,000 — the statute for a death on or after April 1, 2025 is $208,850 (DE-300 / §13100). The form's number is not the law's number.",
+   "what_for": "Vehicles have their own lane through the §13100 affidavit: once the owner has been deceased 40 days or more, the successor signs REG 5, brings an original death certificate (the DMV returns it), the title if it exists, and takes the transfer without any court paper — provided the estate fits the §13100 small-estate measure and no probate is open. Read the warning on this entry's source line before trusting the dollar figure printed on the form in your hand: the form and the DMV's own web page both lag the current statute.",
+   "where_filed": "California DMV",
+   "who_files": "The successor entitled to the vehicle"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "had_vehicle",
+     "vehicle_joint_full_rights"
+    ]
+   },
+   "id": "ca_vehicle_tod",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Transfer the vehicle — joint survivor or TOD beneficiary route",
+   "source_kind": "official",
+   "source_url": "https://www.dmv.ca.gov/portal/how-to-change-vehicle-ownership-htvr-32",
+   "source_note": "DMV how-to (HTVR 32) for survivor transfers, read 2026-11-11; California also allows a vehicle/vessel owner to name a transfer-on-death beneficiary (Veh. Code §§4150.7, 5910.5 and parallels; DMV Occupational Licensing / procedures materials describe the beneficiary form) — the section numbers are carried for the Order-Gate click-verification pass.",
+   "what_for": "If the title already names the survivor — joint ownership with right of survivorship, or a transfer-on-death beneficiary the owner registered with the DMV — the vehicle passes outside probate entirely: the survivor presents the death certificate at the DMV and the title is reissued in their name alone. Report the change within 10 days and re-insure in the survivor's name the same week.",
+   "where_filed": "California DMV",
+   "who_files": "The surviving joint owner or TOD beneficiary"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "The deed only ever worked if it was recorded on or before 60 days after it was notarized (§5626). After the death: serve the §5681 notice promptly — heirs have 120 days from that notice to file a fully effective challenge",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "ca_has_tod_deed"
+    ]
+   },
+   "id": "ca_tod_deed",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Revocable transfer on death (TOD) deed — the beneficiary's steps (§§5600–5698)",
+   "hidden_rule": true,
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=5681.",
+   "source_note": "Probate Code §§5600–5698, read on leginfo 2026-11-11 (§§5626, 5642, 5681 individually; §§5690/5692/5694 via the SB 315 chaptered text and code mirrors after a leginfo fetch block — flagged for the Order-Gate pass). KEY FACTS: recording within 60 days of notarization is a condition of validity (§5626); the §5681 statutory notice gives heirs 120 days from the notice to file a fully effective challenge; under §5694(a) a contest filed AND a lis pendens recorded no later than 120 days after the §5682(c) affidavit is recorded voids the deed outright, while later relief cannot disturb a good-faith buyer or lender; no contest may be brought before the transferor's death (§5692). The whole part sunsets January 1, 2032 (§5600) unless extended — deeds already executed stand.",
+   "what_for": "A California TOD deed names a beneficiary for a home (residential property only) and skips probate — IF it was done right while the owner lived: signed, witnessed, notarized, and RECORDED on or before 60 days after the notarization. A deed recorded on day 61 never existed. After the death the beneficiary's own steps are just as strict: (1) record evidence of the death (an affidavit of death with a certified death certificate) in the county where the property sits; (2) file the change-in-ownership report with the county assessor (Rev. & Tax. Code §480); (3) SERVE the statutory notice (§5681) on the transferor's heirs, with a copy of the deed and the death certificate — the notice tells them they have 120 days from its date to file a fully effective challenge; (4) record the affidavit affirming that notice was sent (§5682(c)) — this recording starts the contest-remedy clock: a challenge filed with a lis pendens recorded within 120 days after it can void the deed, and after that window a court's relief cannot undo a good-faith purchaser or lender; and (5) if the owner received Medi-Cal, notify DHCS (§215). Sell or borrow against a TOD home only after those windows have run, and keep every proof of service — the beneficiary's title is only as quiet as their paperwork.",
+   "where_filed": "County recorder (death evidence, §5682(c) affidavit) · county assessor (change in ownership) · heirs (the §5681 notice)",
+   "who_files": "The TOD beneficiary"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "months": 12,
+    "plain": "The child must use the home as their primary residence and file for the homeowners' (or disabled veterans') exemption within ONE YEAR of the transfer; the exclusion claim itself must be filed within 3 years, or before the property transfers to a third party, whichever is earlier",
+    "type": "months_after_death"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "ca_home_inherited_by_child"
+    ]
+   },
+   "id": "ca_prop19_home",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Proposition 19 — keeping the family home's tax base (the exclusion is no longer automatic)",
+   "hidden_rule": true,
+   "source_kind": "official",
+   "source_url": "https://www.boe.ca.gov/prop19/",
+   "source_note": "California State Board of Equalization, Proposition 19 page (boe.ca.gov/prop19), read 2026-11-11: for transfers on or after February 16, 2021 the parent-child exclusion survives only for a family home or family farm the child uses as a primary residence, with the exemption claim within one year; the value cap is the factored base year value plus an adjusted $1,000,000 — $1,044,586 for transfers February 16, 2025 through February 15, 2027 (BOE Letter to Assessors 2025/009); no exclusion remains for other real property; exclusion claim deadline is 3 years or before a third-party transfer.",
+   "what_for": "The rule that ambushes California families hardest: before February 2021 a child could inherit the family home and keep the parent's low Proposition 13 tax base automatically. Proposition 19 ended that. Now the exclusion survives ONLY if (1) the property is the parent's family home (or family farm), (2) the child makes it THEIR primary residence, and (3) the child files for the homeowners' exemption within one year of the transfer. And it is CAPPED: the excluded amount is the old factored base year value plus $1,044,586 (the adjusted figure for transfers through February 15, 2027) — any market value above that cap is ADDED to the taxable value, so even a qualifying child can see the bill jump. A child who rents the house out, keeps it as a second home, or inherits a rental property gets NO exclusion at all, and the property is reassessed to market value. The exclusion claim (filed with the county assessor) is due within 3 years of the transfer or before the property passes to a third party, whichever comes first. Grandparent-to-grandchild transfers qualify only in the narrow case where the child's parent(s) are deceased. File the claim even when in doubt — a late claim is a lost exclusion, and the assessor will not come looking for the family.",
+   "where_filed": "The county assessor of the county where the home sits (exclusion claim + homeowners' exemption)",
+   "who_files": "The child (or qualifying grandchild) inheriting the home"
+  },
+  {
+   "cost": "Recording fees are set by the county (a per-page / per-document schedule, plus state-mandated add-ons) — the recorder's figure is the local one; enter it in the case.",
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "owned_home",
+     "home_passes_outside_probate"
+    ]
+   },
+   "id": "ca_recorder_death_home",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Record the death with the county recorder (house passing outside probate)",
+   "county_variable": true,
+   "source_note": "Standard California title practice: an affidavit/certificate of death of a joint tenant or of a spouse holding community property with right of survivorship is recorded with the county recorder, with a Preliminary Change of Ownership Report; TOD-deed homes follow the TOD entry's fuller procedure. County recording fees vary — flagged county_variable. Verified for this pack 2026-11-11.",
+   "what_for": "When the house passes outside probate — joint tenancy, community property with right of survivorship, a living trust — the title does not clean itself: record an affidavit/certificate of death with the county recorder where the property sits, with a certified death certificate and the change-of-ownership report, so the public record stops naming a person who has died. Until this is recorded, every title search still shows the decedent, and a later sale or refinance will stall on it.",
+   "where_filed": "The county recorder of the county where the property sits",
+   "who_files": "The surviving joint tenant / spouse / successor trustee"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "days": 90,
+    "plain": "DHCS asks for the Notice of Death within 90 days of the date of death; in a probate, §9202 separately requires the representative to notify DHCS no later than 90 days after Letters first issue — the computed date is the earlier, from-death line",
+    "type": "days_after_death"
+   },
+   "triggers": {
+    "all": [
+     "on_medicare"
+    ]
+   },
+   "id": "ca_dhcs_notice",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Notify DHCS of the death (Medi-Cal) — the 90-day clock (§9202; Estate Recovery)",
+   "source_kind": "official",
+   "source_url": "https://www.dhcs.ca.gov/es/services/Pages/TPLRD_ER_cont.aspx",
+   "source_note": "Department of Health Care Services, Estate Recovery page (dhcs.ca.gov), read 2026-11-11: the person handling a deceased Medi-Cal beneficiary's affairs must provide DHCS a Notice of Death within 90 days of the date of death, with a copy of the death certificate; Probate Code §9202 (text read on leginfo) requires the representative/attorney to notify DHCS within 90 days after Letters first issue when they know or have reason to believe the decedent (or their predeceased spouse) received Medi-Cal, after which DHCS has four months from notice to present a claim.",
+   "what_for": "If the person received Medi-Cal, the state is a creditor the estate must notify itself: DHCS wants a Notice of Death, with a copy of the death certificate, within 90 days of the death from whoever handles the affairs — and in a probate §9202 separately obliges the representative to notify DHCS within 90 days after Letters issue, starting DHCS's own four-month window to present an estate-recovery claim. Two honest framings belong beside the fear this letter causes: recovery is a claim against the ESTATE, not a personal bill for the children; and since 2017 California's recovery has been narrowed to what federal law requires (broadly, long-term-care related services for beneficiaries 55 and over, collected from the probate estate) — a surviving spouse's lifetime is protected, and DHCS hardship waivers exist. Send the notice on time either way: silence does not make the claim smaller, it makes it later.",
+   "where_filed": "California Department of Health Care Services — Estate Recovery (Notice of Death, online or mail)",
+   "who_files": "Whoever handles the affairs; in a probate, the personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": "No filing fee",
+   "deadline_rule": {
+    "day": 15,
+    "month": 4,
+    "plain": "Computed date = April 15 of the year after the death (the ordinary filing date — the date the return would have been due had they not died)",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "triggers": {},
+   "id": "ca_final_income_tax",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Final California income tax return (Form 540) — and no California inheritance or estate tax",
+   "source_kind": "official",
+   "source_url": "https://www.ftb.ca.gov/file/personal/filing-status/deceased-person.html",
+   "source_note": "Franchise Tax Board, 'Filing status: deceased person' (ftb.ca.gov), read 2026-11-11: the final return is due by the date it would have been due had the person not died; a surviving spouse may generally file a joint return for the year of death. NO-TAX framing: California has no inheritance tax (taxes.ca.gov, official), and the State Controller's estate-tax page states no California estate tax return is required for deaths on or after January 1, 2005 — the old 'pick-up' tax keys to a federal credit that ended in 2005 and collects nothing.",
+   "what_for": "File the final California return (Form 540) for the year of death, by the date it would have been due had they not died — usually April 15 of the following year; a surviving spouse can generally file jointly for the year of death. Then the sentence families most need to hear once: California has NO inheritance tax, and no California estate tax return has been required for any death on or after January 1, 2005 — whatever an old website or a worried relative says, nothing is filed and nothing is owed for those. (The federal Form 706 in this catalog is the only estate-tax return in play, and only for very large estates.) 'No inheritance tax' never meant inherited money is tax-free: income the estate or the heirs earn from inherited assets — and distributions from inherited traditional IRAs/401(k)s, which most non-spouse beneficiaries must empty within 10 years — is taxed as income when it comes out.",
+   "where_filed": "Franchise Tax Board",
+   "who_files": "The personal representative or surviving spouse"
+  },
+  {
+   "cost": "No filing fee",
+   "deadline_rule": {
+    "day": 15,
+    "month": 4,
+    "plain": "Computed date = April 15 of the year after the death for a calendar-year estate (fiscal-year estates: the 15th day of the 4th month after the estate's year ends)",
+    "type": "fixed_annual",
+    "year_offset": 1
+   },
+   "triggers": {
+    "all": [
+     "estate_income_over_600"
+    ]
+   },
+   "id": "ca_estate_income_tax",
+   "issuer": "state",
+   "kind": "form",
+   "name": "California fiduciary income tax return (Form 541)",
+   "source_kind": "official",
+   "source_url": "https://www.ftb.ca.gov/file/when-to-file/due-dates-personal.html",
+   "source_note": "Franchise Tax Board due-dates page (ftb.ca.gov), read 2026-11-11: an estate files Form 541 (California Fiduciary Income Tax Return); calendar-year estates are due April 15, fiscal-year estates on the 15th day of the 4th month after the taxable year closes. The federal partner is Form 1041 in this catalog.",
+   "what_for": "While the estate itself earns income — rent, interest, dividends, a business winding down — the ESTATE is its own California taxpayer and files Form 541 for each year it has income over the filing threshold (the federal partner, Form 1041, rides beside it in this catalog). The representative files under the estate's EIN, never the decedent's Social Security number.",
+   "where_filed": "Franchise Tax Board",
+   "who_files": "The personal representative — REPRESENTATIVE ONLY"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {},
+   "id": "ca_unclaimed_property",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Search California unclaimed property (State Controller)",
+   "prompt": true,
+   "source_kind": "official",
+   "source_url": "https://www.sco.ca.gov/upd_form_claim.html",
+   "source_note": "California State Controller, unclaimed property claim pages (sco.ca.gov / claimit.ca.gov), read 2026-11-11: heirs, trustees and personal representatives may claim a deceased owner's property; the Controller's materials state there is no time limit to file a claim.",
+   "what_for": "Forgotten bank accounts, uncashed checks, dormant brokerage accounts and safe-deposit contents escheated to the state: search the State Controller's database (claimit.ca.gov) under the name of the person who died — heirs and personal representatives can claim, and California sets no deadline to file the claim. Search spelling variants and every past California address; this is one of the hunt list's highest-yield five minutes.",
+   "where_filed": "California State Controller — Unclaimed Property (claimit.ca.gov)",
+   "who_files": "Any family member (search); the heir or representative (claim)"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "had_state_id"
+    ]
+   },
+   "id": "ca_cancel_license",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Cancel the California driver's licence / state ID (DMV)",
+   "source_note": "DMV deceased-person procedures; the licence/ID is surrendered or the death reported so the record closes. Verified for this pack 2026-11-11 — link being verified.",
+   "what_for": "A live licence in a dead person's name is an identity-theft tool. Notify the DMV of the death (or surrender the licence/ID card with the death certificate copy) so the record is closed; the voter registration has its own entry in this catalog.",
+   "where_filed": "California DMV",
+   "who_files": "Any family member"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "all": [
+     "has_surviving_spouse"
+    ]
+   },
+   "id": "ca_community_property",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Sort community, quasi-community, and separate property before anything is filed",
+   "hidden_rule": true,
+   "source_kind": "official",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=6.&title=&part=2.&chapter=1.&article=",
+   "source_note": "Probate Code §§100, 101 and 6401 (chapter text read on leginfo, 2026-11-11). §6401(c)'s separate-property ladder is quoted from the statute: all / one-half (one child or issue of one deceased child; or no issue but a parent or parents or their issue) / one-third (more than one child; one child plus issue of a deceased child; issue of two or more deceased children). Registered domestic partners stand in the spouse's shoes (Fam. Code §297.5).",
+   "what_for": "California is a community-property state, and that changes the first question of every case: not 'what did they own?' but 'which half of it was ever theirs to give?' Property acquired during the marriage while living in California is presumptively COMMUNITY property — the surviving spouse ALREADY owns one-half of it (§100); it was never the decedent's to will away. Property acquired while living in a non-community state that would have been community property if acquired here is QUASI-community property, and the survivor likewise already owns half (§101). Only the decedent's half of each, plus their SEPARATE property (owned before marriage, or received by gift or inheritance and kept separate), passes at death. If there is no will, intestacy (§6401) gives the survivor the decedent's half of the community and quasi-community property outright; the survivor's share of the SEPARATE property is: ALL of it if the decedent left no issue, parent, sibling, or issue of a deceased sibling; ONE-HALF if there is only one child (or the issue of one deceased child), or if a parent survives; ONE-THIRD if there are two or more children, or children plus grandchildren by a deceased child. Practical consequence: a will that 'leaves everything to the children' can only reach the decedent's half of the community property — and a lifetime of joint accounts and a house bought in 1998 are usually community property, whatever the will says. Title paperwork (a deed saying 'community property with right of survivorship') can change the route again — which is why this sorting happens before any filing, not after.",
+   "where_filed": "The case facts sheet first; then the DE-221 spousal petition or the probate petition carries the sorted answer",
+   "who_files": "The surviving spouse / the personal representative"
+  },
+  {
+   "cost": null,
+   "deadline_rule": {
+    "plain": "",
+    "type": "none"
+   },
+   "triggers": {
+    "any": [
+     "has_surviving_spouse",
+     "on_medicare"
+    ]
+   },
+   "id": "ca_family_debt_rules",
+   "issuer": "state",
+   "kind": "task",
+   "name": "Debts that can reach the family — community debt and the necessaries exception (hidden-rules layer)",
+   "hidden_rule": true,
+   "source_note": "Hidden-rules layer, California framing: Family Code §910 (community property liable for a spouse's debts incurred before or during marriage), §913 (a spouse is NOT liable for the other spouse's debts except as §§910/914 provide), §914 (narrow necessaries-of-life liability); Medi-Cal estate recovery is a claim against the estate, administered by DHCS — not a personal obligation of relatives. Section wording flagged for the Order-Gate click-verification pass.",
+   "what_for": "The collector's favourite half-truth in a community-property state is 'you were married, so you owe it.' The true shape: (1) COMMUNITY property is liable for debts either spouse incurred before or during the marriage (Family Code §910) — the community's assets are exposed even when only one name is on the card. (2) The survivor's OWN SEPARATE property is generally NOT liable for the decedent's debts (§913) — with one narrow exception: a spouse can be personally liable for the other's NECESSARIES of life in the situations §914 names. (3) Medi-Cal estate recovery, like every creditor claim, reaches the ESTATE; it is not a personal bill for the children, and no relative signs for it by answering the phone. So: do not pay a decedent's sole card from the survivor's separate account out of fear, and do not ignore a community debt either — sort which pile each debt belongs to (the community-property entry in this catalog), then let the probate priority order pay what is actually owed.",
+   "where_filed": "The case — sorted before any payment is made",
+   "who_files": "The surviving spouse / the personal representative"
+  }
+ ]
+}

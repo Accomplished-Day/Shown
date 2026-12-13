@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shown — the paperwork after a death</title>
+<style>
+  :root{
+    --bg:#121009; --bg2:#1a1712; --panel:#211d16; --panel2:#2a251c;
+    --ink:#f0e7d3; --ink-dim:#c9bda3; --ink-faint:#9c8f76;
+    --accent:#e0a458; --accent-ink:#241a08;
+    --line:#3a342a; --ok:#a8bf92; --warn:#e0c078; --bad:#dd8a6d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.5}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  a{color:var(--accent)}
+  button,.btn{font-family:inherit; font-size:17px; min-height:52px; padding:12px 18px;
+    border-radius:var(--radius); border:1px solid var(--line); background:var(--panel2);
+    color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+    gap:8px; text-decoration:none; text-align:center}
+  button:active,.btn:active{filter:brightness(1.2)}
+  .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:bold}
+  .btn.block{display:flex; width:100%; margin:8px 0}
+  .btn.small{min-height:44px; padding:8px 14px; font-size:15px}
+  .btn.ghost{background:transparent}
+  header.top{position:sticky; top:0; z-index:5; background:var(--bg2); border-bottom:1px solid var(--line);
+    padding:12px 16px; display:flex; align-items:center; gap:12px}
+  header.top .mark{width:34px;height:34px;border-radius:9px;background:#0d0b08;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  header.top h1{font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em}
+  header.top .sub{font-size:13px; color:var(--ink-faint)}
+  main{padding:16px; max-width:760px; margin:0 auto}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:12px 0}
+  .card h2{margin:0 0 8px; font-size:20px; font-weight:normal}
+  .card h3{margin:14px 0 6px; font-size:17px; font-weight:normal; color:var(--accent)}
+  .muted{color:var(--ink-dim)} .faint{color:var(--ink-faint); font-size:14px}
+  .small{font-size:14px} .big{font-size:19px}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .row > *{flex:1} .row > .noflex{flex:none}
+  .tag{display:inline-block; font-size:12.5px; padding:3px 9px; border:1px solid var(--line);
+    border-radius:999px; color:var(--ink-dim); margin:2px 4px 2px 0; letter-spacing:.03em}
+  .tag.rep{color:var(--warn); border-color:#5c4d26}
+  .tag.any{color:var(--ok); border-color:#42502f}
+  .tag.bad{color:var(--bad); border-color:#5f3a2d}
+  .tag.ok{color:var(--ok); border-color:#42502f}
+  .due{color:var(--warn)} .overdue{color:var(--bad); font-weight:bold}
+  .done-line{color:var(--ok)}
+  input,select,textarea{font-family:inherit; font-size:17px; width:100%; padding:12px;
+    border-radius:10px; border:1px solid var(--line); background:#14110c; color:var(--ink); margin:4px 0 12px}
+  textarea{min-height:90px}
+  label.flabel{display:block; font-size:14.5px; color:var(--ink-dim); margin-top:10px}
+  .check{display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #2b261d}
+  .check input{width:26px; height:26px; flex:none; margin:2px 0 0; accent-color:var(--accent)}
+  .check .clabel{font-size:16.5px}
+  .item{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:14px 16px; margin:10px 0}
+  .item .nm{font-size:18px}
+  .item.done{opacity:.62}
+  .item .meta{font-size:14.5px; color:var(--ink-dim); margin-top:4px}
+  nav.tabs{display:flex; gap:8px; overflow-x:auto; padding:10px 2px; -webkit-overflow-scrolling:touch}
+  nav.tabs a{flex:none; padding:10px 14px; border:1px solid var(--line); border-radius:999px; color:var(--ink-dim);
+    text-decoration:none; font-size:15.5px; background:var(--panel)}
+  nav.tabs a.on{color:var(--accent-ink); background:var(--accent); border-color:var(--accent); font-weight:bold}
+  .denied{border:1px solid #5f3a2d; background:#2a1b14; border-radius:var(--radius); padding:14px 16px; margin:10px 0}
+  .recorded{border:1px solid #42502f; background:#1d2416; border-radius:var(--radius); padding:14px 16px; margin:10px 0}
+  .calm{background:#181a13; border:1px solid #333a26; border-radius:var(--radius); padding:18px; margin:12px 0; font-size:18px}
+  .letterpaper{background:#f5efdd; color:#221d12; border-radius:8px; padding:22px 20px; white-space:pre-wrap;
+    font-size:16.5px; line-height:1.65; margin:12px 0}
+  .letterpaper .blank{border-bottom:1.5px solid #8a7a52; padding:0 26px}
+  .thumb{max-width:100%; border-radius:10px; border:1px solid var(--line); display:block; margin:8px 0}
+  .thumb.small{max-width:180px}
+  .hash{font-family:ui-monospace,Menlo,monospace; font-size:12px; word-break:break-all; color:var(--ink-faint)}
+  .divider{border:none; border-top:1px solid var(--line); margin:18px 0}
+  .kv{display:grid; grid-template-columns:130px 1fr; gap:4px 12px; font-size:15.5px}
+  .kv dt{color:var(--ink-faint)} .kv dd{margin:0}
+  .searchbar{position:sticky; top:69px; z-index:4; background:var(--bg); padding:6px 0}
+  .toast{position:fixed; left:16px; right:16px; bottom:22px; background:var(--panel2); color:var(--ink);
+    border:1px solid var(--accent); border-radius:12px; padding:14px 16px; font-size:16px; z-index:50; display:none}
+  @media print{ header.top, nav.tabs, .noprint{display:none !important} body{background:#fff} main{max-width:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 21 V11 L12 3 L20 11 V21 H14 V14 H10 V21 Z" fill="#e0a458"/></svg>
+  </div>
+  <div>
+    <h1>Shown</h1>
+    <div class="sub">The paperwork after a death</div>
+  </div>
+</header>
+<main id="app"><p class="muted" style="padding:20px 4px">Opening your cases…</p></main>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileFallback" accept="image/*" style="display:none">
+<input type="file" id="importFallback" accept=".json,application/json" style="display:none">
+<script src="pack-michigan.js"></script>
+<script src="pack-indiana.js"></script>
+<script src="manifests.js"></script>
+<script src="directory.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

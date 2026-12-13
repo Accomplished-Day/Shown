@@ -1,0 +1,35 @@
+{
+ "generated": "2026-11-11",
+ "states": {
+  "Michigan": {
+   "file": "michigan.json",
+   "pack_version": "0.3",
+   "verified_date": "2026-11-12",
+   "sha256": "63dcdc6dd7abd4d3eebf10c6fd6ab5db657124f87ac0c5dcdd480b4b2d953589",
+   "entries": 54,
+   "added": [],
+   "removed": [],
+   "deadline_changes": []
+  },
+  "Indiana": {
+   "file": "indiana.json",
+   "pack_version": "0.2",
+   "verified_date": "2026-11-12",
+   "sha256": "28180e4f4ef2d0b539e07fd70cc1452ac7028003a8bbf7f6929bddc6b9ede292",
+   "entries": 56,
+   "added": [],
+   "removed": [],
+   "deadline_changes": []
+  },
+  "California": {
+   "file": "california.json",
+   "pack_version": "0.1",
+   "verified_date": "2026-11-11",
+   "sha256": "b72bbf77ef7bfdf699596a6804a954b55f6ecd2f1772e88a6f86178bcf061751",
+   "entries": 59,
+   "added": [],
+   "removed": [],
+   "deadline_changes": []
+  }
+ }
+}
